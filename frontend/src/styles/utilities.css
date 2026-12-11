@@ -1,0 +1,1393 @@
+/* ==========================================================================
+   工具类样式文件
+   提供布局、间距、字体等常用工具类
+   遵循 Claude 设计系统规范
+
+   注意：设计 Token 变量统一在 tokens.css 中定义
+   此文件仅引用变量，不重复定义
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   补充变量（仅限 tokens.css 中未定义的）
+   -------------------------------------------------------------------------- */
+:root {
+  /* 字体行高 */
+  --leading-tight: 1.25;
+  --leading-snug: 1.375;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.625;
+
+  /* 字重 */
+  --font-light: 300;
+  --font-normal: 400;
+  --font-medium: 500;
+  --font-semibold: 600;
+  --font-bold: 700;
+
+  /* 兼容变量 - font-sans 指向 font-body */
+  --font-sans: var(--font-body);
+}
+
+/* --------------------------------------------------------------------------
+   Flexbox 布局工具类
+   -------------------------------------------------------------------------- */
+
+/* 显示方式 */
+.flex { display: flex; }
+.inline-flex { display: inline-flex; }
+.flex-inline { display: inline-flex; }
+
+/* Flex 方向 */
+.flex-row { flex-direction: row; }
+.flex-row-reverse { flex-direction: row-reverse; }
+.flex-col { flex-direction: column; }
+.flex-col-reverse { flex-direction: column-reverse; }
+
+/* Flex 换行 */
+.flex-wrap { flex-wrap: wrap; }
+.flex-nowrap { flex-wrap: nowrap; }
+.flex-wrap-reverse { flex-wrap: reverse; }
+
+/* Flex 对齐 - 主轴 */
+.justify-start { justify-content: flex-start; }
+.justify-end { justify-content: flex-end; }
+.justify-center { justify-content: center; }
+.justify-between { justify-content: space-between; }
+.justify-around { justify-content: space-around; }
+.justify-evenly { justify-content: space-evenly; }
+
+/* Flex 对齐 - 交叉轴 */
+.items-start { align-items: flex-start; }
+.items-end { align-items: flex-end; }
+.items-center { align-items: center; }
+.items-baseline { align-items: baseline; }
+.items-stretch { align-items: stretch; }
+
+/* Flex 对齐 - 多行 */
+.content-start { align-content: flex-start; }
+.content-end { align-content: flex-end; }
+.content-center { align-content: center; }
+.content-between { align-content: space-between; }
+.content-around { align-content: space-around; }
+.content-stretch { align-content: stretch; }
+
+/* Flex 子项对齐 */
+.self-auto { align-self: auto; }
+.self-start { align-self: flex-start; }
+.self-end { align-self: flex-end; }
+.self-center { align-self: center; }
+.self-stretch { align-self: stretch; }
+
+/* Flex 伸缩 */
+.flex-1 { flex: 1 1 0%; }
+.flex-auto { flex: 1 1 auto; }
+.flex-initial { flex: 0 1 auto; }
+.flex-none { flex: none; }
+
+/* Flex 增长/收缩 */
+.flex-grow { flex-grow: 1; }
+.flex-grow-0 { flex-grow: 0; }
+.flex-shrink { flex-shrink: 1; }
+.flex-shrink-0 { flex-shrink: 0; }
+
+/* --------------------------------------------------------------------------
+   Grid 布局工具类
+   -------------------------------------------------------------------------- */
+
+/* 显示方式 */
+.grid { display: grid; }
+.inline-grid { display: inline-grid; }
+
+/* Grid 模板列 */
+.grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+.grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.grid-cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.grid-cols-6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+.grid-cols-none { grid-template-columns: none; }
+
+/* Grid 模板行 */
+.grid-rows-1 { grid-template-rows: repeat(1, minmax(0, 1fr)); }
+.grid-rows-2 { grid-template-rows: repeat(2, minmax(0, 1fr)); }
+.grid-rows-3 { grid-template-rows: repeat(3, minmax(0, 1fr)); }
+.grid-rows-4 { grid-template-rows: repeat(4, minmax(0, 1fr)); }
+.grid-rows-none { grid-template-rows: none; }
+
+/* Grid 列间距 */
+.col-gap-0 { column-gap: 0; }
+.col-gap-1 { column-gap: var(--space-1); }
+.col-gap-2 { column-gap: var(--space-2); }
+.col-gap-3 { column-gap: var(--space-3); }
+.col-gap-4 { column-gap: var(--space-4); }
+.col-gap-6 { column-gap: var(--space-6); }
+.col-gap-8 { column-gap: var(--space-8); }
+
+/* Grid 行间距 */
+.row-gap-0 { row-gap: 0; }
+.row-gap-1 { row-gap: var(--space-1); }
+.row-gap-2 { row-gap: var(--space-2); }
+.row-gap-3 { row-gap: var(--space-3); }
+.row-gap-4 { row-gap: var(--space-4); }
+.row-gap-6 { row-gap: var(--space-6); }
+.row-gap-8 { row-gap: var(--space-8); }
+
+/* Grid 同时设置行列间距 */
+.gap-0 { gap: 0; }
+.gap-1 { gap: var(--space-1); }
+.gap-2 { gap: var(--space-2); }
+.gap-3 { gap: var(--space-3); }
+.gap-4 { gap: var(--space-4); }
+.gap-5 { gap: var(--space-5); }
+.gap-6 { gap: var(--space-6); }
+.gap-8 { gap: var(--space-8); }
+.gap-10 { gap: var(--space-10); }
+.gap-12 { gap: var(--space-12); }
+
+/* Grid 子项位置 */
+.col-auto { grid-column: auto; }
+.col-span-1 { grid-column: span 1 / span 1; }
+.col-span-2 { grid-column: span 2 / span 2; }
+.col-span-3 { grid-column: span 3 / span 3; }
+.col-span-4 { grid-column: span 4 / span 4; }
+.col-span-6 { grid-column: span 6 / span 6; }
+.col-span-12 { grid-column: span 12 / span 12; }
+.col-span-full { grid-column: 1 / -1; }
+
+.row-auto { grid-row: auto; }
+.row-span-1 { grid-row: span 1 / span 1; }
+.row-span-2 { grid-row: span 2 / span 2; }
+.row-span-3 { grid-row: span 3 / span 3; }
+.row-span-full { grid-row: 1 / -1; }
+
+/* Grid 子项对齐 */
+.justify-self-auto { justify-self: auto; }
+.justify-self-start { justify-self: start; }
+.justify-self-end { justify-self: end; }
+.justify-self-center { justify-self: center; }
+.justify-self-stretch { justify-self: stretch; }
+
+/* --------------------------------------------------------------------------
+   容器布局类 - Claude 设计系统规范
+   容器最大宽度：1280px，12列网格，24px间距
+   -------------------------------------------------------------------------- */
+
+/* 标准容器 - 最大宽度1280px */
+.container {
+  width: 100%;
+  max-width: var(--container-max-width, 1280px);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--space-6);
+  padding-right: var(--space-6);
+}
+
+/* 段落容器 - 最大宽度680px，用于正文内容 */
+.prose {
+  max-width: var(--paragraph-max-width, 680px);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.prose p {
+  margin-bottom: var(--space-4);
+  line-height: var(--leading-relaxed, 1.625);
+}
+
+/* 窄容器 */
+.container-narrow {
+  width: 100%;
+  max-width: 768px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--space-6);
+  padding-right: var(--space-6);
+}
+
+/* 宽容器 */
+.container-wide {
+  width: 100%;
+  max-width: 1440px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--space-6);
+  padding-right: var(--space-6);
+}
+
+/* 12列网格容器 - Claude设计系统标准 */
+.grid-12 {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: var(--grid-gap, 1.5rem);
+}
+
+/* 容器内充足垂直内边距 */
+.container-py {
+  padding-top: var(--space-8);
+  padding-bottom: var(--space-8);
+}
+
+.container-py-lg {
+  padding-top: var(--space-12);
+  padding-bottom: var(--space-12);
+}
+
+/* --------------------------------------------------------------------------
+   间距工具类 - 外边距 (margin-top, margin-bottom, etc.)
+   -------------------------------------------------------------------------- */
+
+/* 上边距 */
+.mt-0 { margin-top: 0; }
+.mt-1 { margin-top: var(--space-1); }
+.mt-2 { margin-top: var(--space-2); }
+.mt-3 { margin-top: var(--space-3); }
+.mt-4 { margin-top: var(--space-4); }
+.mt-5 { margin-top: var(--space-5); }
+.mt-6 { margin-top: var(--space-6); }
+.mt-8 { margin-top: var(--space-8); }
+.mt-10 { margin-top: var(--space-10); }
+.mt-12 { margin-top: var(--space-12); }
+.mt-16 { margin-top: var(--space-16); }
+.mt-auto { margin-top: auto; }
+
+/* 下边距 */
+.mb-0 { margin-bottom: 0; }
+.mb-1 { margin-bottom: var(--space-1); }
+.mb-2 { margin-bottom: var(--space-2); }
+.mb-3 { margin-bottom: var(--space-3); }
+.mb-4 { margin-bottom: var(--space-4); }
+.mb-5 { margin-bottom: var(--space-5); }
+.mb-6 { margin-bottom: var(--space-6); }
+.mb-8 { margin-bottom: var(--space-8); }
+.mb-10 { margin-bottom: var(--space-10); }
+.mb-12 { margin-bottom: var(--space-12); }
+.mb-16 { margin-bottom: var(--space-16); }
+.mb-auto { margin-bottom: auto; }
+
+/* 左边距 */
+.ml-0 { margin-left: 0; }
+.ml-1 { margin-left: var(--space-1); }
+.ml-2 { margin-left: var(--space-2); }
+.ml-3 { margin-left: var(--space-3); }
+.ml-4 { margin-left: var(--space-4); }
+.ml-6 { margin-left: var(--space-6); }
+.ml-8 { margin-left: var(--space-8); }
+.ml-auto { margin-left: auto; }
+
+/* 右边距 */
+.mr-0 { margin-right: 0; }
+.mr-1 { margin-right: var(--space-1); }
+.mr-2 { margin-right: var(--space-2); }
+.mr-3 { margin-right: var(--space-3); }
+.mr-4 { margin-right: var(--space-4); }
+.mr-6 { margin-right: var(--space-6); }
+.mr-8 { margin-right: var(--space-8); }
+.mr-auto { margin-right: auto; }
+
+/* 水平居中边距 */
+.mx-auto { margin-left: auto; margin-right: auto; }
+.mx-0 { margin-left: 0; margin-right: 0; }
+.mx-2 { margin-left: var(--space-2); margin-right: var(--space-2); }
+.mx-4 { margin-left: var(--space-4); margin-right: var(--space-4); }
+
+/* 垂直边距 */
+.my-0 { margin-top: 0; margin-bottom: 0; }
+.my-2 { margin-top: var(--space-2); margin-bottom: var(--space-2); }
+.my-4 { margin-top: var(--space-4); margin-bottom: var(--space-4); }
+.my-6 { margin-top: var(--space-6); margin-bottom: var(--space-6); }
+.my-8 { margin-top: var(--space-8); margin-bottom: var(--space-8); }
+
+/* 全边距 */
+.m-0 { margin: 0; }
+.m-2 { margin: var(--space-2); }
+.m-4 { margin: var(--space-4); }
+.m-6 { margin: var(--space-6); }
+
+/* --------------------------------------------------------------------------
+   间距工具类 - 内边距 (padding-top, padding-bottom, etc.)
+   -------------------------------------------------------------------------- */
+
+/* 上内边距 */
+.pt-0 { padding-top: 0; }
+.pt-1 { padding-top: var(--space-1); }
+.pt-2 { padding-top: var(--space-2); }
+.pt-3 { padding-top: var(--space-3); }
+.pt-4 { padding-top: var(--space-4); }
+.pt-6 { padding-top: var(--space-6); }
+.pt-8 { padding-top: var(--space-8); }
+
+/* 下内边距 */
+.pb-0 { padding-bottom: 0; }
+.pb-1 { padding-bottom: var(--space-1); }
+.pb-2 { padding-bottom: var(--space-2); }
+.pb-3 { padding-bottom: var(--space-3); }
+.pb-4 { padding-bottom: var(--space-4); }
+.pb-6 { padding-bottom: var(--space-6); }
+.pb-8 { padding-bottom: var(--space-8); }
+
+/* 左内边距 */
+.pl-0 { padding-left: 0; }
+.pl-2 { padding-left: var(--space-2); }
+.pl-4 { padding-left: var(--space-4); }
+.pl-6 { padding-left: var(--space-6); }
+
+/* 右内边距 */
+.pr-0 { padding-right: 0; }
+.pr-2 { padding-right: var(--space-2); }
+.pr-4 { padding-right: var(--space-4); }
+.pr-6 { padding-right: var(--space-6); }
+
+/* 水平内边距 */
+.px-0 { padding-left: 0; padding-right: 0; }
+.px-2 { padding-left: var(--space-2); padding-right: var(--space-2); }
+.px-3 { padding-left: var(--space-3); padding-right: var(--space-3); }
+.px-4 { padding-left: var(--space-4); padding-right: var(--space-4); }
+.px-6 { padding-left: var(--space-6); padding-right: var(--space-6); }
+.px-8 { padding-left: var(--space-8); padding-right: var(--space-8); }
+
+/* 垂直内边距 */
+.py-0 { padding-top: 0; padding-bottom: 0; }
+.py-2 { padding-top: var(--space-2); padding-bottom: var(--space-2); }
+.py-3 { padding-top: var(--space-3); padding-bottom: var(--space-3); }
+.py-4 { padding-top: var(--space-4); padding-bottom: var(--space-4); }
+.py-6 { padding-top: var(--space-6); padding-bottom: var(--space-6); }
+.py-8 { padding-top: var(--space-8); padding-bottom: var(--space-8); }
+
+/* 全内边距 */
+.p-0 { padding: 0; }
+.p-2 { padding: var(--space-2); }
+.p-3 { padding: var(--space-3); }
+.p-4 { padding: var(--space-4); }
+.p-6 { padding: var(--space-6); }
+.p-8 { padding: var(--space-8); }
+
+/* --------------------------------------------------------------------------
+   字体工具类
+   -------------------------------------------------------------------------- */
+
+/* 语义化字体样式 */
+
+/* 展示字体 - 用于页面大标题、Hero区域 */
+.text-display {
+  font-family: var(--font-sans);
+  font-size: var(--text-5xl);
+  font-weight: var(--font-bold);
+  line-height: var(--leading-tight);
+  letter-spacing: -0.02em;
+  color: var(--color-gray-900);
+}
+
+/* 标题字体 - 用于章节标题 */
+.text-heading {
+  font-family: var(--font-sans);
+  font-size: var(--text-2xl);
+  font-weight: var(--font-semibold);
+  line-height: var(--leading-snug);
+  color: var(--color-gray-900);
+}
+
+/* 正文字体 - 用于段落文本 */
+.text-body {
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  font-weight: var(--font-normal);
+  line-height: var(--leading-normal);
+  color: var(--color-gray-700);
+}
+
+/* 说明字体 - 用于辅助说明、图注 */
+.text-caption {
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  font-weight: var(--font-normal);
+  line-height: var(--leading-normal);
+  color: var(--color-gray-500);
+}
+
+/* 小号字体 */
+.text-tiny {
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
+  font-weight: var(--font-normal);
+  line-height: var(--leading-normal);
+  color: var(--color-gray-400);
+}
+
+/* 等宽字体 */
+.text-mono {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+}
+
+/* 字体大小 */
+.text-xs { font-size: var(--text-xs); }
+.text-sm { font-size: var(--text-sm); }
+.text-base { font-size: var(--text-base); }
+.text-lg { font-size: var(--text-lg); }
+.text-xl { font-size: var(--text-xl); }
+.text-2xl { font-size: var(--text-2xl); }
+.text-3xl { font-size: var(--text-3xl); }
+.text-4xl { font-size: var(--text-4xl); }
+
+/* 字重 */
+.font-light { font-weight: var(--font-light); }
+.font-normal { font-weight: var(--font-normal); }
+.font-medium { font-weight: var(--font-medium); }
+.font-semibold { font-weight: var(--font-semibold); }
+.font-bold { font-weight: var(--font-bold); }
+
+/* 行高 */
+.leading-tight { line-height: var(--leading-tight); }
+.leading-snug { line-height: var(--leading-snug); }
+.leading-normal { line-height: var(--leading-normal); }
+.leading-relaxed { line-height: var(--leading-relaxed); }
+
+/* 文本对齐 */
+.text-left { text-align: left; }
+.text-center { text-align: center; }
+.text-right { text-align: right; }
+
+/* 文本颜色 */
+.text-primary { color: var(--color-primary); }
+.text-secondary { color: var(--color-secondary); }
+.text-accent { color: var(--color-accent); }
+.text-success { color: var(--color-success); }
+.text-warning { color: var(--color-warning); }
+.text-error { color: var(--color-error); }
+.text-muted { color: var(--color-gray-500); }
+
+/* --------------------------------------------------------------------------
+   常用工具类
+   -------------------------------------------------------------------------- */
+
+/* 定位 */
+.relative { position: relative; }
+.absolute { position: absolute; }
+.fixed { position: fixed; }
+.sticky { position: sticky; top: 0; z-index: 10; }
+
+/* 溢出 */
+.overflow-hidden { overflow: hidden; }
+.overflow-auto { overflow: auto; }
+.overflow-scroll { overflow: scroll; }
+.overflow-x-auto { overflow-x: auto; }
+.overflow-y-auto { overflow-y: auto; }
+
+/* 尺寸 */
+.w-full { width: 100%; }
+.h-full { height: 100%; }
+.min-h-screen { min-height: 100vh; }
+.max-w-sm { max-width: 24rem; }
+.max-w-md { max-width: 28rem; }
+.max-w-lg { max-width: 32rem; }
+.max-w-xl { max-width: 36rem; }
+.max-w-2xl { max-width: 42rem; }
+.max-w-4xl { max-width: 56rem; }
+.max-w-7xl { max-width: 80rem; }
+
+/* 边框 */
+.border { border: 1px solid var(--color-gray-200); }
+.border-t { border-top: 1px solid var(--color-gray-200); }
+.border-b { border-bottom: 1px solid var(--color-gray-200); }
+.border-none { border: none; }
+
+/* 圆角 */
+.rounded { border-radius: var(--radius-md); }
+.rounded-sm { border-radius: var(--radius-sm); }
+.rounded-lg { border-radius: var(--radius-lg); }
+.rounded-md { border-radius: 8px; }
+.rounded-lg { border-radius: 12px; }
+.rounded-full { border-radius: var(--radius-full); }
+
+/* 阴影 */
+.shadow { box-shadow: var(--shadow-md); }
+.shadow-sm { box-shadow: var(--shadow-sm); }
+.shadow-lg { box-shadow: var(--shadow-lg); }
+.shadow-xl { box-shadow: var(--shadow-xl); }
+.shadow-none { box-shadow: none; }
+
+/* 背景色 */
+.bg-white { background-color: #ffffff; }
+.bg-gray-50 { background-color: var(--color-gray-50); }
+.bg-gray-100 { background-color: var(--color-gray-100); }
+.bg-primary-light { background-color: var(--color-primary-light); }
+.bg-secondary-light { background-color: var(--color-secondary-light); }
+
+/* 文本截断 */
+.truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* 光标 */
+.cursor-pointer { cursor: pointer; }
+.cursor-not-allowed { cursor: not-allowed; }
+
+/* 过渡 */
+.transition { transition: all var(--transition-normal); }
+.transition-fast { transition: all var(--transition-fast); }
+.transition-slow { transition: all var(--transition-slow); }
+
+/* 透明度 */
+.opacity-0 { opacity: 0; }
+.opacity-50 { opacity: 0.5; }
+.opacity-100 { opacity: 1; }
+
+/* 层级 */
+.z-0 { z-index: 0; }
+.z-10 { z-index: 10; }
+.z-20 { z-index: 20; }
+.z-30 { z-index: 30; }
+.z-40 { z-index: 40; }
+.z-50 { z-index: 50; }
+
+/* 可见性 */
+.hidden { display: none; }
+.visible { visibility: visible; }
+.invisible { visibility: hidden; }
+
+/* 无障碍 - 仅屏幕阅读器可见 */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* 用户选择 */
+.select-none { user-select: none; }
+.select-all { user-select: all; }
+.select-text { user-select: text; }
+
+/* 指针事件 */
+.pointer-events-none { pointer-events: none; }
+.pointer-events-auto { pointer-events: auto; }
+
+/* ==========================================================================
+   动效工具类
+   遵循 Claude 设计系统规范
+   时长: micro 200ms, small 300ms, medium 500ms
+   缓动: cubic-bezier(0.165, 0.84, 0.44, 1)
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   过渡属性工具类
+   -------------------------------------------------------------------------- */
+
+/* 全属性过渡 */
+.transition-all {
+  transition: all var(--duration-micro) var(--ease-default);
+}
+
+/* 颜色过渡 */
+.transition-colors {
+  transition: color var(--duration-micro) var(--ease-default),
+              background-color var(--duration-micro) var(--ease-default),
+              border-color var(--duration-micro) var(--ease-default),
+              text-decoration-color var(--duration-micro) var(--ease-default);
+}
+
+/* 透明度过渡 */
+.transition-opacity {
+  transition: opacity var(--duration-micro) var(--ease-default);
+}
+
+/* 阴影过渡 */
+.transition-shadow {
+  transition: box-shadow var(--duration-micro) var(--ease-default);
+}
+
+/* 变换过渡 */
+.transition-transform {
+  transition: transform var(--duration-micro) var(--ease-default);
+}
+
+/* 尺寸过渡 */
+.transition-size {
+  transition: width var(--duration-small) var(--ease-default),
+              height var(--duration-small) var(--ease-default);
+}
+
+/* 位置过渡 */
+.transition-position {
+  transition: top var(--duration-micro) var(--ease-default),
+              right var(--duration-micro) var(--ease-default),
+              bottom var(--duration-micro) var(--ease-default),
+              left var(--duration-micro) var(--ease-default);
+}
+
+/* 无过渡 */
+.transition-none {
+  transition: none;
+}
+
+/* --------------------------------------------------------------------------
+   过渡时长工具类
+   -------------------------------------------------------------------------- */
+
+.duration-micro {
+  transition-duration: var(--duration-micro);
+}
+
+.duration-small {
+  transition-duration: var(--duration-small);
+}
+
+.duration-medium {
+  transition-duration: var(--duration-medium);
+}
+
+.duration-large {
+  transition-duration: var(--duration-large);
+}
+
+/* --------------------------------------------------------------------------
+   缓动函数工具类
+   -------------------------------------------------------------------------- */
+
+.ease-default {
+  transition-timing-function: var(--ease-default);
+}
+
+.ease-in {
+  transition-timing-function: var(--ease-in);
+}
+
+.ease-out {
+  transition-timing-function: var(--ease-out);
+}
+
+.ease-in-out {
+  transition-timing-function: var(--ease-in-out);
+}
+
+.ease-bounce {
+  transition-timing-function: var(--ease-bounce);
+}
+
+/* --------------------------------------------------------------------------
+   入场动画
+   -------------------------------------------------------------------------- */
+
+/* 淡入 */
+.fade-in {
+  animation: fadeIn var(--duration-small) var(--ease-out) both;
+}
+
+/* 从下方滑入 */
+.slide-up {
+  animation: slideUp var(--duration-small) var(--ease-out) both;
+}
+
+/* 从左侧滑入 */
+.slide-left {
+  animation: slideLeft var(--duration-small) var(--ease-out) both;
+}
+
+/* 从右侧滑入 */
+.slide-right {
+  animation: slideRight var(--duration-small) var(--ease-out) both;
+}
+
+/* 缩放进入 */
+.scale-in {
+  animation: scaleIn var(--duration-micro) var(--ease-bounce) both;
+}
+
+/* 旋转进入 */
+.spin-in {
+  animation: spinIn var(--duration-small) var(--ease-out) both;
+}
+
+/* 弹跳进入 */
+.bounce-in {
+  animation: bounceIn var(--duration-medium) var(--ease-bounce) both;
+}
+
+/* 从下方弹入 */
+.pop-up {
+  animation: popUp var(--duration-micro) var(--ease-bounce) both;
+}
+
+/* --------------------------------------------------------------------------
+   退场动画
+   -------------------------------------------------------------------------- */
+
+/* 淡出 */
+.fade-out {
+  animation: fadeOut var(--duration-micro) var(--ease-in) both;
+}
+
+/* 向下滑出 */
+.slide-down-out {
+  animation: slideDownOut var(--duration-micro) var(--ease-in) both;
+}
+
+/* 缩放退出 */
+.scale-out {
+  animation: scaleOut var(--duration-micro) var(--ease-in) both;
+}
+
+/* --------------------------------------------------------------------------
+   持续动画
+   -------------------------------------------------------------------------- */
+
+/* 脉冲 */
+.pulse {
+  animation: pulse 2s var(--ease-in-out) infinite;
+}
+
+/* 呼吸 */
+.breathe {
+  animation: breathe 3s var(--ease-in-out) infinite;
+}
+
+/* 摇晃 */
+.wobble {
+  animation: wobble 1s var(--ease-in-out) infinite;
+}
+
+/* 旋转 */
+.spin {
+  animation: spin 1s linear infinite;
+}
+
+/* 旋转缓慢 */
+.spin-slow {
+  animation: spin 2s linear infinite;
+}
+
+/* 闪烁 */
+.blink {
+  animation: blink 1s step-end infinite;
+}
+
+/* 弹跳 */
+.bounce {
+  animation: bounce 1s var(--ease-out) infinite;
+}
+
+/* 摇摆 */
+.sway {
+  animation: sway 2s var(--ease-in-out) infinite;
+}
+
+/* 浮动 */
+.float {
+  animation: float 3s var(--ease-in-out) infinite;
+}
+
+/* 闪光 */
+.shimmer {
+  animation: shimmer 2s linear infinite;
+}
+
+/* --------------------------------------------------------------------------
+   加载动画
+   -------------------------------------------------------------------------- */
+
+/* 加载旋转 */
+.loading-spinner {
+  display: inline-block;
+  width: 1.5em;
+  height: 1.5em;
+  border: 2px solid var(--color-gray-200);
+  border-top-color: var(--color-primary);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+/* 加载脉冲点 */
+.loading-dots {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.loading-dots::before,
+.loading-dots::after,
+.loading-dots span {
+  content: "";
+  width: 6px;
+  height: 6px;
+  background-color: var(--color-primary);
+  border-radius: 50%;
+  animation: loadingDot 1.4s infinite ease-in-out both;
+}
+
+.loading-dots::before {
+  animation-delay: -0.32s;
+}
+
+.loading-dots span {
+  animation-delay: -0.16s;
+}
+
+/* 加载骨架屏 */
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--color-gray-100) 25%,
+    var(--color-gray-200) 37%,
+    var(--color-gray-100) 63%
+  );
+  background-size: 400% 100%;
+  animation: skeleton 1.4s ease infinite;
+  border-radius: var(--radius-md);
+}
+
+/* --------------------------------------------------------------------------
+   交互状态动画
+   -------------------------------------------------------------------------- */
+
+/* 悬停提升 */
+.hover-lift {
+  transition: transform var(--duration-micro) var(--ease-default),
+              box-shadow var(--duration-micro) var(--ease-default);
+}
+
+.hover-lift:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+/* 悬停缩放 */
+.hover-scale {
+  transition: transform var(--duration-micro) var(--ease-default);
+}
+
+.hover-scale:hover {
+  transform: scale(1.02);
+}
+
+/* 悬停发光 */
+.hover-glow {
+  transition: box-shadow var(--duration-micro) var(--ease-default);
+}
+
+.hover-glow:hover {
+  box-shadow: 0 0 20px rgba(20, 20, 19, 0.15);
+}
+
+/* 点击缩小 */
+.active-scale {
+  transition: transform var(--duration-micro) var(--ease-default);
+}
+
+.active-scale:active {
+  transform: scale(0.98);
+}
+
+/* 聚焦环 */
+.focus-ring {
+  transition: box-shadow var(--duration-micro) var(--ease-default);
+}
+
+.focus-ring:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(20, 20, 19, 0.2);
+}
+
+/* --------------------------------------------------------------------------
+   延迟工具类
+   -------------------------------------------------------------------------- */
+
+.delay-100 { animation-delay: 100ms; }
+.delay-200 { animation-delay: 200ms; }
+.delay-300 { animation-delay: 300ms; }
+.delay-500 { animation-delay: 500ms; }
+.delay-700 { animation-delay: 700ms; }
+.delay-1000 { animation-delay: 1000ms; }
+
+/* --------------------------------------------------------------------------
+   动画关键帧定义
+   -------------------------------------------------------------------------- */
+
+/* 淡入 */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* 淡出 */
+@keyframes fadeOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+/* 从下方滑入 */
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 从左侧滑入 */
+@keyframes slideLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* 从右侧滑入 */
+@keyframes slideRight {
+  from {
+    opacity: 0;
+    transform: translateX(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* 向下滑出 */
+@keyframes slideDownOut {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+/* 缩放进入 */
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* 缩放退出 */
+@keyframes scaleOut {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+}
+
+/* 旋转进入 */
+@keyframes spinIn {
+  from {
+    opacity: 0;
+    transform: rotate(-180deg) scale(0.5);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(0) scale(1);
+  }
+}
+
+/* 弹跳进入 */
+@keyframes bounceIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  70% {
+    transform: scale(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* 从下方弹入 */
+@keyframes popUp {
+  from {
+    opacity: 0;
+    transform: scale(0.8) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* 脉冲 */
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+/* 呼吸 */
+@keyframes breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+/* 摇晃 */
+@keyframes wobble {
+  0%, 100% { transform: rotate(0); }
+  25% { transform: rotate(-3deg); }
+  75% { transform: rotate(3deg); }
+}
+
+/* 旋转 */
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* 闪烁 */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* 弹跳 */
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+    animation-timing-function: cubic-bezier(0.8, 0, 1, 1);
+  }
+  50% {
+    transform: translateY(-10px);
+    animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
+  }
+}
+
+/* 摇摆 */
+@keyframes sway {
+  0%, 100% { transform: rotate(0); }
+  25% { transform: rotate(5deg); }
+  75% { transform: rotate(-5deg); }
+}
+
+/* 浮动 */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+/* 闪光 */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* 加载点动画 */
+@keyframes loadingDot {
+  0%, 80%, 100% {
+    transform: scale(0);
+    opacity: 0.5;
+  }
+  40% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* 骨架屏动画 */
+@keyframes skeleton {
+  0% { background-position: 100% 50%; }
+  100% { background-position: 0 50%; }
+}
+
+/* --------------------------------------------------------------------------
+   性能优化工具类
+   使用 transform 和 opacity 实现动画以优化性能
+   -------------------------------------------------------------------------- */
+
+/* GPU 加速 */
+.gpu-accelerated {
+  transform: translateZ(0);
+  will-change: transform;
+}
+
+/* 优化动画性能 */
+.animated {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* 减少动画偏好响应 */
+@media (prefers-reduced-motion: reduce) {
+  .fade-in,
+  .slide-up,
+  .slide-left,
+  .slide-right,
+  .scale-in,
+  .spin-in,
+  .bounce-in,
+  .pop-up,
+  .fade-out,
+  .slide-down-out,
+  .scale-out,
+  .pulse,
+  .breathe,
+  .wobble,
+  .spin,
+  .spin-slow,
+  .blink,
+  .bounce,
+  .sway,
+  .float,
+  .shimmer {
+    animation: none !important;
+  }
+
+  .transition-all,
+  .transition-colors,
+  .transition-opacity,
+  .transition-shadow,
+  .transition-transform,
+  .transition-size,
+  .transition-position {
+    transition: none !important;
+  }
+
+  .hover-lift:hover,
+  .hover-scale:hover {
+    transform: none !important;
+  }
+}
+
+/* ==========================================================================
+   可访问性工具类
+   提供屏幕阅读器支持、焦点管理、跳过链接等无障碍功能
+   遵循 WCAG 2.1 AA 标准
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   屏幕阅读器工具
+   -------------------------------------------------------------------------- */
+
+/* 仅屏幕阅读器可见（视觉隐藏但可被辅助技术读取） */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* 聚焦时恢复可见（用于"跳转到主内容"等链接） */
+.sr-only-focusable:focus,
+.sr-only-focusable:active {
+  position: static;
+  width: auto;
+  height: auto;
+  padding: inherit;
+  margin: inherit;
+  overflow: visible;
+  clip: auto;
+  clip-path: none;
+  white-space: normal;
+}
+
+/* --------------------------------------------------------------------------
+   跳过导航链接
+   -------------------------------------------------------------------------- */
+
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: calc(var(--z-tooltip, 1070) + 10);
+  padding: var(--space-3) var(--space-6);
+  background-color: var(--color-primary, #141413);
+  color: #ffffff;
+  font-size: var(--text-sm, 0.875rem);
+  font-weight: var(--font-semibold, 600);
+  text-decoration: none;
+  border-radius: 0 0 var(--radius-lg, 0.75rem) var(--radius-lg, 0.75rem);
+  box-shadow: var(--shadow-lg);
+  transition: top 200ms ease;
+}
+
+.skip-link:focus {
+  top: 0;
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+/* --------------------------------------------------------------------------
+   焦点样式增强
+   -------------------------------------------------------------------------- */
+
+/* 增强焦点环：高对比度、可见性好 */
+.focus-visible-enhanced:focus-visible {
+  outline: 3px solid var(--color-primary, #141413);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm, 0.375rem);
+}
+
+/* 暗色背景上的焦点环 */
+.focus-visible-dark:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 2px;
+}
+
+/* 仅键盘导航时显示焦点样式（避免鼠标点击出现焦点环） */
+.keyboard-only:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.keyboard-only:focus-visible {
+  outline: 2px solid var(--color-primary, #141413);
+  outline-offset: 2px;
+}
+
+/* --------------------------------------------------------------------------
+   高对比度模式支持
+   -------------------------------------------------------------------------- */
+
+@media (forced-colors: active) {
+  .high-contrast-border {
+    border: 2px solid ButtonText;
+  }
+
+  .high-contrast-text {
+    color: ButtonText;
+  }
+
+  .high-contrast-bg {
+    background-color: Canvas;
+  }
+
+  /* 确保图标在高对比度模式下可见 */
+  .high-contrast-icon {
+    forced-color-adjust: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   减少动画偏好工具类
+   -------------------------------------------------------------------------- */
+
+/* 仅在用户偏好减少动画时生效 */
+@media (prefers-reduced-motion: reduce) {
+  .motion-safe\:animate-none {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   ARIA 状态样式
+   -------------------------------------------------------------------------- */
+
+/* 当前激活项 */
+[aria-current="true"],
+[aria-current="page"] {
+  font-weight: var(--font-semibold, 600);
+}
+
+/* 必填字段标识 */
+[aria-required="true"]::after {
+  content: " *";
+  color: var(--color-error, #ef4444);
+}
+
+/* 错误状态 */
+[aria-invalid="true"] {
+  border-color: var(--color-error, #ef4444);
+}
+
+/* 禁用状态 */
+[aria-disabled="true"] {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* 展开/折叠状态指示 */
+[aria-expanded="false"] .expand-icon {
+  transform: rotate(0deg);
+}
+
+[aria-expanded="true"] .expand-icon {
+  transform: rotate(90deg);
+}
+
+/* --------------------------------------------------------------------------
+   焦点陷阱工具（用于模态框等）
+   -------------------------------------------------------------------------- */
+
+/* 隐藏非活动焦点目标 */
+[aria-hidden="true"] {
+  pointer-events: none;
+}
+
+[aria-hidden="true"] * {
+  visibility: hidden;
+}
+
+/* --------------------------------------------------------------------------
+   颜色对比度安全色
+   确保文本与背景对比度 >= 4.5:1（WCAG AA）
+   -------------------------------------------------------------------------- */
+
+/* 深色文本在浅色背景上 */
+.text-contrast-safe {
+  color: var(--color-gray-900, #0f172a);
+}
+
+/* 浅色文本在深色背景上 */
+.text-contrast-safe-inverse {
+  color: #ffffff;
+}
+
+/* 链接颜色对比度安全 */
+a.text-contrast-safe {
+  color: var(--color-primary, #141413);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+a.text-contrast-safe:hover {
+  color: var(--color-primary-hover, #30302E);
+}

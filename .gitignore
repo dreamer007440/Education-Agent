@@ -1,0 +1,81 @@
+local/
+local/start-project.sh
+.runtime/
+release/
+backend/.venv/
+.codex/
+ace_tool/
+.ace-tool/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.env
+.venv/
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/build/
+frontend/.vite/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Environment
+.env.local
+.env.*.local
+
+# Agent / AI tools
+.claude/
+.cursor/
+.trellis/
+.agents/
+.codegraph/
+.impeccable/
+.mcp.json
+
+# Design and documentation (local only)
+DESIGN.md
+PRODUCT.md
+design-claude.md
+claude-design-demo.html
+claude-design-pack/
+claude-design-pack.zip:Zone.Identifier
+design-claude.md:Zone.Identifier
+
+# Local secrets, runtime data and development artifacts
+.env
+.env.*
+!.env.example
+!.env.sample
+!.env.template
+*.db
+*.sqlite
+*.sqlite3
+.specstory/
+backend/data/
+tools/
+render-*/
+render-check-*/
+tmp_resources.json

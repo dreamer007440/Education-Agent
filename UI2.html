@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>智学多体 - 教师工作台</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
+            line-height: 1.5;
+        }
+
+        /* 主容器 */
+        .app-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: #f1f5f9;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* 顶部栏 */
+        .header {
+            background: #ffffff;
+            padding: 16px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #e2e8f0;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+        }
+
+        .logo-area h1 {
+            font-size: 20px;
+            font-weight: 600;
+            color: #1e293b;
+        }
+
+        .logo-area p {
+            font-size: 12px;
+            color: #64748b;
+            margin-top: 2px;
+        }
+
+        .teacher-info {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .teacher-name {
+            font-weight: 500;
+        }
+
+        .logout-btn {
+            background: none;
+            border: 1px solid #e2e8f0;
+            padding: 6px 14px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 13px;
+            color: #64748b;
+            transition: all 0.2s;
+        }
+
+        .logout-btn:hover {
+            background: #f1f5f9;
+            border-color: #cbd5e1;
+        }
+
+        /* 主内容区 */
+        .main-content {
+            flex: 1;
+            padding: 24px;
+        }
+
+        /* 底部导航（教师端） */
+        .nav-bar {
+            background: #ffffff;
+            display: flex;
+            justify-content: space-around;
+            padding: 12px 16px;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 8px 16px;
+            border-radius: 12px;
+            color: #94a3b8;
+            font-size: 12px;
+            transition: all 0.2s;
+        }
+
+        .nav-item.active {
+            color: #3b82f6;
+            background: #eff6ff;
+        }
+
+        .nav-item:hover {
+            background: #f8fafc;
+        }
+
+        .nav-icon {
+            font-size: 20px;
+        }
+
+        /* 卡片通用样式 */
+        .card {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            border: 1px solid #eef2f6;
+            margin-bottom: 20px;
+        }
+
+        .card-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* 统计卡片行 */
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .stat-card {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            border: 1px solid #eef2f6;
+        }
+
+        .stat-card .stat-value {
+            font-size: 32px;
+            font-weight: 700;
+            color: #1e293b;
+            margin: 8px 0;
+        }
+
+        .stat-card .stat-label {
+            font-size: 14px;
+            color: #64748b;
+        }
+
+        .stat-card .stat-trend {
+            font-size: 12px;
+            margin-top: 8px;
+        }
+
+        .trend-up { color: #10b981; }
+        .trend-down { color: #ef4444; }
+
+        /* 两列布局 */
+        .two-columns {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        /* 表格样式 */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .data-table th,
+        .data-table td {
+            padding: 12px 8px;
+            text-align: left;
+            border-bottom: 1px solid #f0f2f5;
+        }
+
+        .data-table th {
+            font-weight: 600;
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        /* 按钮 */
+        .btn-primary {
+            background: #3b82f6;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 24px;
+            font-size: 13px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-primary:hover {
+            background: #2563eb;
+        }
+
+        .btn-outline {
+            background: white;
+            border: 1px solid #cbd5e1;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-outline:hover {
+            border-color: #3b82f6;
+            color: #3b82f6;
+        }
+
+        .btn-danger {
+            background: #fee2e2;
+            color: #dc2626;
+            border: none;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        .btn-success {
+            background: #dcfce7;
+            color: #16a34a;
+            border: none;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        /* 进度条 */
+        .progress-bar {
+            background: #e2e8f0;
+            border-radius: 20px;
+            height: 6px;
+            width: 100px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            background: #3b82f6;
+            height: 100%;
+            border-radius: 20px;
+        }
+
+        /* 标签 */
+        .badge {
+            padding: 2px 8px;
+            border-radius: 20px;
+            font-size: 11px;
+        }
+
+        .badge-warning {
+            background: #fef3c7;
+            color: #d97706;
+        }
+
+        .badge-success {
+            background: #dcfce7;
+            color: #16a34a;
+        }
+
+        /* 资源列表 */
+        .resource-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 0;
+            border-bottom: 1px solid #f0f2f5;
+        }
+
+        .resource-item:last-child {
+            border-bottom: none;
+        }
+
+        /* 筛选栏 */
+        .filter-bar {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        /* 页面切换 */
+        .page {
+            display: none;
+        }
+
+        .page.active-page {
+            display: block;
+        }
+
+        /* 响应式 */
+        @media (max-width: 900px) {
+            .stats-row {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .two-columns {
+                grid-template-columns: 1fr;
+            }
+            .main-content {
+                padding: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="app-container">
+    <!-- 顶部栏 -->
+    <div class="header">
+        <div class="logo-area">
+            <h1>📚 智学多体 · 教师工作台</h1>
+            <p>数据结构课程 · 2024-2025学年</p>
+        </div>
+        <div class="teacher-info">
+            <span class="teacher-name">👩‍🏫 李梅老师</span>
+            <button class="logout-btn" onclick="logout()">退出登录</button>
+        </div>
+    </div>
+
+    <!-- 主内容区 -->
+    <div class="main-content" id="mainContent">
+        
+        <!-- ==================== 页面1：班级概览 ==================== -->
+        <div id="page-overview" class="page active-page">
+            <!-- 统计卡片 -->
+            <div class="stats-row">
+                <div class="stat-card">
+                    <div class="stat-label">👥 班级人数</div>
+                    <div class="stat-value">45</div>
+                    <div class="stat-trend">较上周 +2人</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">📊 平均掌握度</div>
+                    <div class="stat-value">68%</div>
+                    <div class="stat-trend trend-down">较上周 -2%</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">⚠️ 低参与度学生</div>
+                    <div class="stat-value">5</div>
+                    <div class="stat-trend">需重点关注</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">📝 待审核资源</div>
+                    <div class="stat-value">3</div>
+                    <div class="stat-trend">待处理</div>
+                </div>
+            </div>
+
+            <div class="two-columns">
+                <!-- 掌握度分布 -->
+                <div class="card">
+                    <div class="card-title">📈 掌握度分布</div>
+                    <div style="margin-bottom: 16px;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                            <span>90-100分</span>
+                            <span>5人</span>
+                            <div class="progress-bar"><div class="progress-fill" style="width: 11%;"></div></div>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                            <span>75-89分</span>
+                            <span>12人</span>
+                            <div class="progress-bar"><div class="progress-fill" style="width: 27%;"></div></div>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                            <span>60-74分</span>
+                            <span>20人</span>
+                            <div class="progress-bar"><div class="progress-fill" style="width: 44%;"></div></div>
+                        </div>
+                        <div style="display: flex; justify-content: space-between;">
+                            <span>60分以下</span>
+                            <span>8人</span>
+                            <div class="progress-bar"><div class="progress-fill" style="width: 18%; background: #ef4444;"></div></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 薄弱点TOP3 -->
+                <div class="card">
+                    <div class="card-title">🔥 班级薄弱点 TOP3</div>
+                    <div style="margin-bottom: 16px;">
+                        <div style="margin-bottom: 12px;">
+                            <div style="font-weight: 500;">1. 二叉树遍历递归边界</div>
+                            <div style="font-size: 12px; color: #64748b;">受影响学生：32人</div>
+                            <div class="progress-bar" style="margin-top: 6px;"><div class="progress-fill" style="width: 71%; background: #f59e0b;"></div></div>
+                        </div>
+                        <div style="margin-bottom: 12px;">
+                            <div style="font-weight: 500;">2. 图的最短路径算法</div>
+                            <div style="font-size: 12px; color: #64748b;">受影响学生：28人</div>
+                            <div class="progress-bar" style="margin-top: 6px;"><div class="progress-fill" style="width: 62%; background: #f59e0b;"></div></div>
+                        </div>
+                        <div>
+                            <div style="font-weight: 500;">3. 排序算法复杂度分析</div>
+                            <div style="font-size: 12px; color: #64748b;">受影响学生：25人</div>
+                            <div class="progress-bar" style="margin-top: 6px;"><div class="progress-fill" style="width: 56%; background: #f59e0b;"></div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 重点关注学生 -->
+            <div class="card">
+                <div class="card-title">👥 重点关注学生</div>
+                <table class="data-table">
+                    <thead>
+                        <tr><th>姓名</th><th>掌握度</th><th>当前阶段</th><th>薄弱点</th><th>最近学习</th><th>操作</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>张三</td><td>48% <span class="badge badge-warning">低</span></td><td>第1阶段</td><td>递归边界</td><td>3天前</td><td><button class="btn-outline" onclick="alert('发送提醒给张三')">发送提醒</button></td></tr>
+                        <tr><td>王五</td><td>35% <span class="badge badge-warning">低</span></td><td>第1阶段</td><td>排序算法</td><td>5天前</td><td><button class="btn-outline" onclick="alert('发送提醒给王五')">发送提醒</button></td></tr>
+                        <tr><td>李四</td><td>52%</td><td>第2阶段</td><td>图算法</td><td>2天前</td><td><button class="btn-outline" onclick="alert('发送提醒给李四')">发送提醒</button></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ==================== 页面2：学生管理 ==================== -->
+        <div id="page-students" class="page">
+            <div class="filter-bar">
+                <input type="text" class="btn-outline" style="width: 200px; text-align: left;" placeholder="🔍 搜索学生..." id="searchInput">
+                <button class="btn-outline">按掌握度排序</button>
+                <button class="btn-outline">按阶段筛选</button>
+            </div>
+            <div class="card">
+                <div class="card-title">📋 学生列表</div>
+                <table class="data-table" id="studentTable">
+                    <thead>
+                        <tr><th>姓名</th><th>专业</th><th>掌握度</th><th>当前阶段</th><th>薄弱点</th><th>操作</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>张三</td><td>软件工程</td><td>48%</td><td>第1阶段</td><td>递归边界、二叉树</td><td><button class="btn-outline" onclick="showStudentDetail('张三')">查看详情</button></td></tr>
+                        <tr><td>李四</td><td>计算机科学</td><td>72%</td><td>第2阶段</td><td>图最短路径</td><td><button class="btn-outline" onclick="showStudentDetail('李四')">查看详情</button></td></tr>
+                        <tr><td>王五</td><td>软件工程</td><td>35%</td><td>第1阶段</td><td>排序复杂度</td><td><button class="btn-outline" onclick="showStudentDetail('王五')">查看详情</button></td></tr>
+                        <tr><td>赵六</td><td>数据科学</td><td>91%</td><td>第3阶段</td><td>无</td><td><button class="btn-outline" onclick="showStudentDetail('赵六')">查看详情</button></td></tr>
+                        <tr><td>小明</td><td>计算机科学</td><td>58%</td><td>第1阶段</td><td>递归、树</td><td><button class="btn-outline" onclick="showStudentDetail('小明')">查看详情</button></td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- 学生详情弹窗（模拟） -->
+            <div id="studentDetailModal" style="display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); z-index: 1000; align-items: center; justify-content: center;">
+                <div style="background: white; max-width: 500px; margin: 100px auto; border-radius: 24px; padding: 24px;">
+                    <h3 id="modalName">学生详情</h3>
+                    <div id="modalContent"></div>
+                    <div style="display: flex; gap: 12px; margin-top: 20px;">
+                        <button class="btn-primary" onclick="alert('发送学习提醒')">发送提醒</button>
+                        <button class="btn-outline" onclick="alert('手动调整路径')">调整路径</button>
+                        <button class="btn-outline" onclick="closeModal()">关闭</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== 页面3：知识库管理 ==================== -->
+        <div id="page-knowledge" class="page">
+            <div class="stats-row" style="grid-template-columns: repeat(3, 1fr);">
+                <div class="stat-card"><div class="stat-label">📄 文档总数</div><div class="stat-value">42</div></div>
+                <div class="stat-card"><div class="stat-label">🏷️ 知识点总数</div><div class="stat-value">56</div></div>
+                <div class="stat-card"><div class="stat-label">✅ 已索引</div><div class="stat-value">42</div></div>
+            </div>
+
+            <div class="two-columns">
+                <div class="card">
+                    <div class="card-title">📁 文档管理</div>
+                    <div class="resource-item">
+                        <span>📄 01_linear_structures.md</span>
+                        <span class="badge badge-success">已索引</span>
+                        <button class="btn-outline" onclick="alert('预览文档')">预览</button>
+                    </div>
+                    <div class="resource-item">
+                        <span>📄 02_trees_and_graphs.md</span>
+                        <span class="badge badge-success">已索引</span>
+                        <button class="btn-outline" onclick="alert('预览文档')">预览</button>
+                    </div>
+                    <div class="resource-item">
+                        <span>📄 03_sorting_complexity.txt</span>
+                        <span class="badge badge-success">已索引</span>
+                        <button class="btn-outline" onclick="alert('预览文档')">预览</button>
+                    </div>
+                    <div class="resource-item">
+                        <span>📊 04_algorithm_analysis.pdf</span>
+                        <span class="badge badge-warning">解析中</span>
+                        <button class="btn-outline" onclick="alert('预览文档')">预览</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">🏷️ 知识点标注</div>
+                    <div style="margin-bottom: 12px;">
+                        <label>知识点名称</label>
+                        <input type="text" class="btn-outline" style="width: 100%; margin-top: 4px;" placeholder="例如：二叉树遍历">
+                    </div>
+                    <div style="margin-bottom: 12px;">
+                        <label>关联文档</label>
+                        <select class="btn-outline" style="width: 100%; margin-top: 4px;">
+                            <option>02_trees_and_graphs.md</option>
+                            <option>01_linear_structures.md</option>
+                        </select>
+                    </div>
+                    <div style="margin-bottom: 12px;">
+                        <label>前置知识点</label>
+                        <input type="text" class="btn-outline" style="width: 100%; margin-top: 4px;" placeholder="例如：递归概念">
+                    </div>
+                    <button class="btn-primary" style="width: 100%;" onclick="alert('知识点已保存')">保存知识点</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">📤 上传新文档</div>
+                <div style="border: 2px dashed #cbd5e1; border-radius: 16px; padding: 24px; text-align: center;">
+                    <input type="file" id="fileUpload" style="display: none;">
+                    <button class="btn-outline" onclick="document.getElementById('fileUpload').click()">选择文件</button>
+                    <span style="margin-left: 12px; color: #64748b;">支持 .pdf, .docx, .md, .txt</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== 页面4：资源审核 ==================== -->
+        <div id="page-review" class="page">
+            <div class="stats-row" style="grid-template-columns: repeat(3, 1fr);">
+                <div class="stat-card"><div class="stat-label">⏳ 待审核</div><div class="stat-value">3</div></div>
+                <div class="stat-card"><div class="stat-label">✅ 已通过</div><div class="stat-value">42</div></div>
+                <div class="stat-card"><div class="stat-label">❌ 已驳回</div><div class="stat-value">2</div></div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">⏳ 待审核队列</div>
+                <div class="resource-item">
+                    <div><strong>📄 二叉树遍历引导讲解讲义</strong><br><span style="font-size: 12px; color: #64748b;">类型：课程讲义 | 目标阶段：第1阶段</span></div>
+                    <div><button class="btn-success" onclick="alert('已通过')">✓ 通过</button><button class="btn-danger" style="margin-left: 8px;" onclick="alert('已驳回')">✗ 驳回</button></div>
+                </div>
+                <div class="resource-item">
+                    <div><strong>🧠 二叉树遍历练习题集</strong><br><span style="font-size: 12px; color: #64748b;">类型：练习题 | 5道题 | 难度：中等</span></div>
+                    <div><button class="btn-success" onclick="alert('已通过')">✓ 通过</button><button class="btn-danger" style="margin-left: 8px;" onclick="alert('已驳回')">✗ 驳回</button></div>
+                </div>
+                <div class="resource-item">
+                    <div><strong>🎬 二叉树遍历动画脚本</strong><br><span style="font-size: 12px; color: #64748b;">类型：视频 | 预计3分钟 | ⚠️ 建议缩短时长</span></div>
+                    <div><button class="btn-success" onclick="alert('已通过')">✓ 通过</button><button class="btn-danger" style="margin-left: 8px;" onclick="alert('已驳回')">✗ 驳回</button></div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">📋 已审核记录</div>
+                <table class="data-table">
+                    <tr><th>资源名称</th><th>审核结果</th><th>审核人</th><th>时间</th></tr>
+                    <tr><td>图最短路径讲解</td><td><span class="badge badge-success">已通过</span></td><td>李梅</td><td>2026-04-17</td></tr>
+                    <tr><td>排序算法对比</td><td><span class="badge badge-warning">已驳回</span></td><td>李梅</td><td>2026-04-17</td></tr>
+                    <tr><td>递归概念讲解</td><td><span class="badge badge-success">已通过</span></td><td>李梅</td><td>2026-04-16</td></tr>
+                </table>
+            </div>
+        </div>
+
+        <!-- ==================== 页面5：评测管理 ==================== -->
+        <div id="page-evaluation" class="page">
+            <div class="stats-row" style="grid-template-columns: repeat(4, 1fr);">
+                <div class="stat-card"><div class="stat-label">📝 总题数</div><div class="stat-value">10</div></div>
+                <div class="stat-card"><div class="stat-label">🎯 命中率</div><div class="stat-value">100%</div></div>
+                <div class="stat-card"><div class="stat-label">📖 引用正确率</div><div class="stat-value">100%</div></div>
+                <div class="stat-card"><div class="stat-label">🚫 正确拒答率</div><div class="stat-value">100%</div></div>
+            </div>
+
+            <div class="two-columns">
+                <div class="card">
+                    <div class="card-title">📋 评测题目列表</div>
+                    <div class="resource-item"><span>✅ 题1：什么是二叉树？</span><span class="badge badge-success">通过</span></div>
+                    <div class="resource-item"><span>✅ 题2：递归的边界条件是什么？</span><span class="badge badge-success">通过</span></div>
+                    <div class="resource-item"><span>✅ 题3：图的最短路径算法有哪些？</span><span class="badge badge-success">通过</span></div>
+                    <div class="resource-item"><span>✅ 题4：问一个课程外的知识（拒答测试）</span><span class="badge badge-success">正确拒答</span></div>
+                    <div class="resource-item"><span>✅ 题5：快速排序的时间复杂度</span><span class="badge badge-success">通过</span></div>
+                    <button class="btn-outline" style="margin-top: 12px; width: 100%;" onclick="alert('添加新题目')">+ 添加题目</button>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">🏃 运行评测</div>
+                    <button class="btn-primary" style="width: 100%; margin-bottom: 16px;" onclick="alert('运行全部评测')">▶ 运行全部评测</button>
+                    <div style="background: #f8fafc; padding: 16px; border-radius: 16px;">
+                        <div>上次运行：2026-04-18 14:00:38</div>
+                        <div>耗时：2.3秒</div>
+                        <div>通过率：10/10 (100%)</div>
+                        <div>无幻觉违规</div>
+                        <button class="btn-outline" style="margin-top: 12px;" onclick="alert('下载报告')">📥 下载报告</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">⚙️ 评测配置</div>
+                <div style="margin-bottom: 12px;">
+                    <label>拒答触发词：</label>
+                    <div style="background: #f8fafc; padding: 8px; border-radius: 8px; margin-top: 4px;">
+                        “我不知道”、“根据现有资料无法确认”、“课程中未提及”
+                    </div>
+                </div>
+                <div>
+                    <label>通过标准：</label>
+                    <div style="font-size: 13px; color: #64748b;">命中率 ≥ 95% 且 引用正确率 ≥ 90% 且 正确拒答率 ≥ 95%</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 底部导航栏 -->
+    <div class="nav-bar">
+        <button class="nav-item active" data-page="overview">📊<span>班级概览</span></button>
+        <button class="nav-item" data-page="students">👥<span>学生管理</span></button>
+        <button class="nav-item" data-page="knowledge">📚<span>知识库管理</span></button>
+        <button class="nav-item" data-page="review">✅<span>资源审核</span></button>
+        <button class="nav-item" data-page="evaluation">📝<span>评测管理</span></button>
+    </div>
+</div>
+
+<script>
+    // ==================== 页面切换 ====================
+    function switchPage(pageId) {
+        const pages = ['overview', 'students', 'knowledge', 'review', 'evaluation'];
+        pages.forEach(id => {
+            const page = document.getElementById(`page-${id}`);
+            if (page) page.classList.remove('active-page');
+        });
+        const targetPage = document.getElementById(`page-${pageId}`);
+        if (targetPage) targetPage.classList.add('active-page');
+        
+        // 更新导航高亮
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.classList.remove('active');
+            if (item.getAttribute('data-page') === pageId) {
+                item.classList.add('active');
+            }
+        });
+    }
+
+    // 绑定导航点击事件
+    document.querySelectorAll('.nav-item').forEach(item => {
+        item.addEventListener('click', () => {
+            const page = item.getAttribute('data-page');
+            if (page) switchPage(page);
+        });
+    });
+
+    // ==================== 学生详情弹窗 ====================
+    function showStudentDetail(name) {
+        const modal = document.getElementById('studentDetailModal');
+        const modalName = document.getElementById('modalName');
+        const modalContent = document.getElementById('modalContent');
+        
+        const studentData = {
+            '张三': { major: '软件工程', grade: '大三', mastery: '48%', weakPoints: '递归边界、二叉树遍历', lastActive: '3天前' },
+            '李四': { major: '计算机科学', grade: '大二', mastery: '72%', weakPoints: '图最短路径', lastActive: '2天前' },
+            '王五': { major: '软件工程', grade: '大三', mastery: '35%', weakPoints: '排序复杂度', lastActive: '5天前' },
+            '赵六': { major: '数据科学', grade: '大四', mastery: '91%', weakPoints: '无', lastActive: '1天前' },
+            '小明': { major: '计算机科学', grade: '大二', mastery: '58%', weakPoints: '递归、树', lastActive: '2天前' }
+        };
+        
+        const data = studentData[name] || { major: '未知', grade: '未知', mastery: '未知', weakPoints: '未知', lastActive: '未知' };
+        
+        modalName.innerText = `👤 ${name}`;
+        modalContent.innerHTML = `
+            <p><strong>专业：</strong> ${data.major}</p>
+            <p><strong>年级：</strong> ${data.grade}</p>
+            <p><strong>掌握度：</strong> ${data.mastery}</p>
+            <p><strong>薄弱点：</strong> ${data.weakPoints}</p>
+            <p><strong>最近学习：</strong> ${data.lastActive}</p>
+            <hr style="margin: 12px 0;">
+            <p><strong>学习建议：</strong> 建议针对薄弱点进行专项练习</p>
+        `;
+        modal.style.display = 'flex';
+    }
+    
+    function closeModal() {
+        document.getElementById('studentDetailModal').style.display = 'none';
+    }
+    
+    // 点击模态框背景关闭
+    document.getElementById('studentDetailModal').addEventListener('click', function(e) {
+        if (e.target === this) closeModal();
+    });
+    
+    // ==================== 搜索功能 ====================
+    document.getElementById('searchInput')?.addEventListener('input', function(e) {
+        const keyword = e.target.value.toLowerCase();
+        const rows = document.querySelectorAll('#studentTable tbody tr');
+        rows.forEach(row => {
+            const text = row.innerText.toLowerCase();
+            row.style.display = text.includes(keyword) ? '' : 'none';
+        });
+    });
+    
+    // ==================== 退出登录 ====================
+    function logout() {
+        if (confirm('确定要退出登录吗？')) {
+            alert('已退出登录');
+            // 实际项目中跳转到登录页
+            // window.location.href = '/login';
+        }
+    }
+</script>
+</body>
+</html>

@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>智学多体 - 个性化学习系统</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            background: #f5f7fa;
+            color: #1f2937;
+            line-height: 1.5;
+        }
+
+        .app-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 0 20px rgba(0,0,0,0.05);
+        }
+
+        /* 顶部栏 */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 24px;
+            background: #ffffff;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .greeting {
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 16px;
+        }
+
+        .icon-btn {
+            background: none;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            color: #6b7280;
+        }
+
+        /* 主内容区 */
+        .main-content {
+            flex: 1;
+            padding: 20px 24px;
+        }
+
+        /* 底部导航 */
+        .nav-bar {
+            display: flex;
+            justify-content: space-around;
+            padding: 12px 16px;
+            background: #ffffff;
+            border-top: 1px solid #e5e7eb;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 8px 12px;
+            border-radius: 12px;
+            color: #9ca3af;
+            font-size: 12px;
+        }
+
+        .nav-item.active {
+            color: #3b82f6;
+            background: #eff6ff;
+        }
+
+        /* 卡片 */
+        .card {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            border: 1px solid #eef2f6;
+            margin-bottom: 16px;
+        }
+
+        .card-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        /* 进度条 */
+        .progress-bar {
+            background: #e5e7eb;
+            border-radius: 20px;
+            height: 8px;
+            overflow: hidden;
+            margin: 12px 0;
+        }
+
+        .progress-fill {
+            background: #3b82f6;
+            border-radius: 20px;
+            height: 100%;
+        }
+
+        /* 按钮 */
+        .btn-primary {
+            background: #3b82f6;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            font-size: 14px;
+        }
+
+        .btn-outline {
+            background: white;
+            border: 1px solid #d1d5db;
+            padding: 8px 16px;
+            border-radius: 24px;
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        /* 三列小卡片 */
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .stat-card {
+            background: #f9fafb;
+            border-radius: 14px;
+            padding: 12px;
+            text-align: center;
+        }
+
+        .stat-card .value {
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        /* 两列布局 */
+        .two-columns {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        /* 对话样式 */
+        .chat-container {
+            max-height: 400px;
+            overflow-y: auto;
+            margin-bottom: 16px;
+        }
+
+        .chat-message {
+            margin-bottom: 16px;
+            display: flex;
+        }
+
+        .chat-message.system {
+            justify-content: flex-start;
+        }
+
+        .chat-message.user {
+            justify-content: flex-end;
+        }
+
+        .chat-bubble-system {
+            background: #f3f4f6;
+            padding: 12px 16px;
+            border-radius: 18px;
+            border-top-left-radius: 4px;
+            max-width: 80%;
+        }
+
+        .chat-bubble-user {
+            background: #3b82f6;
+            color: white;
+            padding: 12px 16px;
+            border-radius: 18px;
+            border-top-right-radius: 4px;
+            max-width: 80%;
+        }
+
+        .chat-input-area {
+            display: flex;
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        .chat-input {
+            flex: 1;
+            padding: 12px;
+            border: 1px solid #e2e8f0;
+            border-radius: 40px;
+            outline: none;
+        }
+
+        /* 画像雷达图占位 */
+        .radar-placeholder {
+            background: linear-gradient(135deg, #e0e7ff, #f3e8ff);
+            border-radius: 16px;
+            height: 180px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            color: #4f46e5;
+            text-align: center;
+        }
+
+        /* 资源列表 */
+        .resource-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid #f0f2f5;
+        }
+
+        .resource-item:last-child {
+            border-bottom: none;
+        }
+
+        /* 筛选栏 */
+        .filter-bar {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 12px;
+        }
+
+        /* 页面切换 */
+        .page {
+            display: none;
+        }
+
+        .page.active-page {
+            display: block;
+        }
+
+        /* 画像进度步骤 */
+        .profile-step {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 24px;
+        }
+
+        .step {
+            text-align: center;
+            flex: 1;
+            position: relative;
+        }
+
+        .step .circle {
+            width: 32px;
+            height: 32px;
+            background: #e5e7eb;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 8px;
+            font-weight: 600;
+            color: #6b7280;
+        }
+
+        .step.active .circle {
+            background: #3b82f6;
+            color: white;
+        }
+
+        .step.completed .circle {
+            background: #10b981;
+            color: white;
+        }
+
+        .step .label {
+            font-size: 12px;
+            color: #6b7280;
+        }
+
+        .step.active .label {
+            color: #3b82f6;
+            font-weight: 500;
+        }
+
+        /* 响应式 */
+        @media (max-width: 768px) {
+            .main-content {
+                padding: 16px;
+            }
+            .two-columns {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="app-container">
+    <!-- 顶部栏 -->
+    <div class="header">
+        <div class="greeting" id="greetingText">😊 欢迎，新同学</div>
+        <div class="header-actions">
+            <button class="icon-btn" onclick="alert('通知')">🔔</button>
+            <button class="icon-btn" id="profileIconBtn" onclick="switchPage('profile')" style="display:none;">👤</button>
+            <button class="icon-btn" onclick="logout()">🚪</button>
+        </div>
+    </div>
+
+    <!-- 主内容区 -->
+    <div class="main-content" id="mainContent">
+        
+        <!-- ==================== 页面0：画像构建对话页（首次进入） ==================== -->
+        <div id="page-onboarding" class="page active-page">
+            <div class="card">
+                <div class="card-title">🎯 初次见面，先认识一下你</div>
+                
+                <!-- 步骤指示器 -->
+                <div class="profile-step" id="stepIndicator">
+                    <div class="step active" id="step1">
+                        <div class="circle">1</div>
+                        <div class="label">基本信息</div>
+                    </div>
+                    <div class="step" id="step2">
+                        <div class="circle">2</div>
+                        <div class="label">学习偏好</div>
+                    </div>
+                    <div class="step" id="step3">
+                        <div class="circle">3</div>
+                        <div class="label">确认画像</div>
+                    </div>
+                </div>
+
+                <!-- 对话区域 -->
+                <div class="chat-container" id="chatContainer">
+                    <div class="chat-message system">
+                        <div class="chat-bubble-system">
+                            🤖 你好！我是你的学习助手。<br><br>
+                            为了给你推荐合适的资源，可以简单告诉我：<br>
+                            • 你的专业和年级？<br>
+                            • 目前对《数据结构》的了解程度？<br>
+                            • 有什么特别想攻克的知识点吗？
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 输入区域 -->
+                <div class="chat-input-area">
+                    <input type="text" class="chat-input" id="chatInput" placeholder="输入你的回答..." 
+                           onkeypress="if(event.key === 'Enter') sendMessage()">
+                    <button class="btn-primary" style="width: auto; padding: 12px 24px;" onclick="sendMessage()">发送</button>
+                </div>
+
+                <!-- 可选快捷回复 -->
+                <div class="filter-bar" style="margin-top: 16px;">
+                    <button class="btn-outline" onclick="quickReply('我是软件工程大三学生，正在学数据结构，二叉树那块有点晕')">📝 软件工程大三，二叉树不太懂</button>
+                    <button class="btn-outline" onclick="quickReply('我是计算机专业大二，数据结构刚学到图，递归基础还可以')">💻 计算机大二，学到图</button>
+                    <button class="btn-outline" onclick="quickReply('我是电子信息专业，编程基础一般，想补数据结构和算法')">🔧 电子信息，编程基础一般</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== 页面1：学习首页 ==================== -->
+        <div id="page-learning" class="page">
+            <div class="card">
+                <div class="card-title">📚 继续学习</div>
+                <div style="font-size: 14px; color: #6b7280; margin-bottom: 8px;">第1阶段 · 树与二叉树 <span style="float: right;">第1/4阶段</span></div>
+                <div class="progress-bar"><div class="progress-fill" style="width: 35%;"></div></div>
+                <div style="font-size: 14px; margin: 8px 0;">下一步：二叉树遍历引导讲解 · ⏱️ 20分钟</div>
+                <button class="btn-primary" onclick="alert('开始学习：二叉树遍历')">🚀 开始学习</button>
+            </div>
+            <div class="stats-row">
+                <div class="stat-card"><h4>📅 今日推荐</h4><div class="value">3项</div><button class="btn-outline" style="margin-top: 8px;" onclick="alert('查看详情')">查看 →</button></div>
+                <div class="stat-card"><h4>🎯 薄弱点提醒</h4><div class="value">递归边界</div><button class="btn-outline" style="margin-top: 8px;" onclick="alert('去练习')">练习 →</button></div>
+                <div class="stat-card"><h4>📊 本周进度</h4><div class="value">35%</div><button class="btn-outline" style="margin-top: 8px;" onclick="alert('查看详情')">详情 →</button></div>
+            </div>
+            <div class="card" style="background: #f0f9ff;">
+                <div class="card-title">💬 智能助手</div>
+                <div style="font-size: 14px;">“有问题随时问我，我可以帮你解答、生成练习题或制作视频”</div>
+                <button class="btn-outline" style="margin-top: 12px; width: 100%;" onclick="switchPage('assistant')">开始提问 →</button>
+            </div>
+        </div>
+
+        <!-- ==================== 页面2：我的画像 ==================== -->
+        <div id="page-profile" class="page">
+            <div class="two-columns">
+                <div class="card">
+                    <div class="card-title">📊 画像雷达图</div>
+                    <div class="radar-placeholder" id="radarContent">
+                        知识基础 ●●●◐○<br>
+                        学习速度 ●●●◐○ &nbsp; 编程能力 ●●●●●<br>
+                        专注度 ●●◐○○ &nbsp; 算法思维 ●●◐○○<br>
+                        薄弱点密度 ●●○○○
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-title">📖 我的学习档案</div>
+                    <div id="profileContent">
+                        <div>📖 知识基础：中等</div>
+                        <div>🎨 学习偏好：例子+图解</div>
+                        <div>⏱️ 每周投入：8小时</div>
+                        <div style="margin-top: 12px;">🎯 薄弱点：</div>
+                        <div>• 二叉树遍历递归边界</div>
+                        <div>• 图的最短路径算法</div>
+                        <div>• 排序算法复杂度分析</div>
+                    </div>
+                    <button class="btn-outline" style="margin-top: 16px; width: 100%;" onclick="alert('重新评估画像')">重新评估画像</button>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-title">📈 最近变化</div>
+                <div id="recentChange">递归概念理解有所提升（60%→75%），建议继续练习巩固。</div>
+            </div>
+        </div>
+
+        <!-- ==================== 页面3：学习路径 ==================== -->
+        <div id="page-path" class="page">
+            <div style="text-align: center; margin-bottom: 16px;">
+                ●━━━━━○━━━━━○━━━━━○<br>
+                <span style="color:#3b82f6;">第1阶段</span> &nbsp; 第2阶段 &nbsp; 第3阶段 &nbsp; 第4阶段
+            </div>
+            <div class="card">
+                <div class="card-title">📍 第1阶段 · 树与二叉树</div>
+                <div>✅ 已完成：二叉树基本概念</div>
+                <div style="margin-top: 12px;">🔄 进行中：</div>
+                <div>• 二叉树遍历引导讲解 <span class="badge" style="float:right;">进行中</span></div>
+                <div>• 二叉树遍历练习题 <span class="badge" style="float:right;">待完成</span></div>
+                <div>⬜ 待学习：二叉搜索树、平衡二叉树</div>
+                <button class="btn-primary" style="margin-top: 16px;" onclick="alert('继续学习')">继续学习</button>
+            </div>
+        </div>
+
+        <!-- ==================== 页面4：学习资源 ==================== -->
+        <div id="page-resource" class="page">
+            <button class="btn-primary" style="margin-bottom: 12px;" onclick="alert('生成新资源')">+ 生成新资源</button>
+            <div class="card">
+                <div class="card-title">🔍 推荐资源</div>
+                <div class="resource-item"><span>📄 二叉树遍历引导讲义</span><button class="btn-outline" onclick="alert('学习')">学习</button></div>
+                <div class="resource-item"><span>🧠 二叉树遍历练习题</span><button class="btn-outline" onclick="alert('练习')">练习</button></div>
+                <div class="resource-item"><span>🎬 二叉树遍历动画演示</span><button class="btn-outline" onclick="alert('观看')">观看</button></div>
+                <div class="resource-item"><span>💻 二叉树遍历代码案例</span><button class="btn-outline" onclick="alert('运行')">运行</button></div>
+            </div>
+            <div class="filter-bar">
+                <button class="btn-outline">全部</button><button class="btn-outline">文档</button>
+                <button class="btn-outline">题目</button><button class="btn-outline">视频</button>
+            </div>
+        </div>
+
+        <!-- ==================== 页面5：学习评估 ==================== -->
+        <div id="page-evaluation" class="page">
+            <div class="card">
+                <div class="card-title">📈 掌握度趋势</div>
+                <div style="background:#f9fafb; padding:12px; text-align:center;">
+                    60% → 75% → 86% → 92% → 96%<br>
+                    📈 持续进步中
+                </div>
+            </div>
+            <div class="stats-row">
+                <div class="stat-card"><h4>课程掌握度</h4><div class="value">65%</div></div>
+                <div class="stat-card"><h4>练习正确率</h4><div class="value">78%</div></div>
+                <div class="stat-card"><h4>学习参与度</h4><div class="value">高</div></div>
+            </div>
+            <div class="card" style="background:#eef2ff;">
+                <div class="card-title">💡 评估建议</div>
+                <div>递归边界掌握度75%，再练2-3题即可进入下一阶段。</div>
+                <button class="btn-primary" style="margin-top:12px;" onclick="alert('去练习')">去练习</button>
+            </div>
+        </div>
+
+        <!-- ==================== 页面6：智能助手 ==================== -->
+        <div id="page-assistant" class="page">
+            <div class="card" style="background:#f8fafc;">
+                <div class="card-title">💬 智能问答</div>
+            </div>
+            <div class="chat-bubble-user" style="background:#eff6ff; color:#1f2937;"><strong>🧑 我：</strong> 为什么二叉树遍历必须先处理递归边界？</div>
+            <div class="chat-bubble-system" style="background:#f3f4f6;">
+                <strong>🤖 助手：</strong> 递归边界是防止无限递归的关键。没有边界会导致栈溢出。<br>
+                <button class="btn-outline" style="margin-top:8px;" onclick="alert('生成练习题')">生成练习题</button>
+            </div>
+            <div class="chat-input-area" style="margin-top:16px;">
+                <input type="text" class="chat-input" placeholder="输入你的问题...">
+                <button class="btn-primary" style="width:auto; padding:12px 20px;">发送</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 底部导航（初始隐藏，画像完成后显示） -->
+    <div class="nav-bar" id="navBar" style="display: none;">
+        <button class="nav-item" data-page="learning">📖<span>学习</span></button>
+        <button class="nav-item" data-page="profile">👤<span>我的画像</span></button>
+        <button class="nav-item" data-page="path">🗺️<span>学习路径</span></button>
+        <button class="nav-item" data-page="resource">📦<span>学习资源</span></button>
+        <button class="nav-item" data-page="evaluation">📊<span>学习评估</span></button>
+        <button class="nav-item" data-page="assistant">💬<span>智能助手</span></button>
+    </div>
+</div>
+
+<script>
+    // ==================== 画像构建状态 ====================
+    let profileCompleted = localStorage.getItem('profileCompleted') === 'true';
+    let currentStep = 1;  // 1:基本信息, 2:学习偏好, 3:确认画像
+    let collectedInfo = {
+        major: '',
+        grade: '',
+        knowledgeLevel: '',
+        weakPoints: [],
+        preferences: '',
+        weeklyHours: 8
+    };
+
+    // ==================== 初始化 ====================
+    function init() {
+        if (profileCompleted) {
+            // 画像已完成，直接显示学习界面
+            document.getElementById('page-onboarding').classList.remove('active-page');
+            document.getElementById('page-learning').classList.add('active-page');
+            document.getElementById('navBar').style.display = 'flex';
+            document.getElementById('profileIconBtn').style.display = 'inline-block';
+            document.getElementById('greetingText').innerHTML = '😊 下午好，张三';
+            loadProfileData();
+        } else {
+            // 首次进入，显示画像构建页面
+            document.getElementById('page-onboarding').classList.add('active-page');
+            document.getElementById('navBar').style.display = 'none';
+            document.getElementById('profileIconBtn').style.display = 'none';
+        }
+    }
+
+    // ==================== 发送对话消息 ====================
+    function sendMessage() {
+        const input = document.getElementById('chatInput');
+        const message = input.value.trim();
+        if (!message) return;
+
+        // 添加用户消息到聊天框
+        addMessage('user', message);
+        input.value = '';
+
+        // 根据当前步骤处理回复
+        setTimeout(() => {
+            processUserMessage(message);
+        }, 500);
+    }
+
+    function quickReply(text) {
+        document.getElementById('chatInput').value = text;
+        sendMessage();
+    }
+
+    function addMessage(type, content) {
+        const container = document.getElementById('chatContainer');
+        const div = document.createElement('div');
+        div.className = 'chat-message ' + type;
+        div.innerHTML = type === 'user' 
+            ? `<div class="chat-bubble-user">🧑 ${content}</div>`
+            : `<div class="chat-bubble-system">🤖 ${content}</div>`;
+        container.appendChild(div);
+        container.scrollTop = container.scrollHeight;
+    }
+
+    function addSystemMessage(content) {
+        addMessage('system', content);
+    }
+
+    // ==================== 处理用户消息（画像构建逻辑） ====================
+    function processUserMessage(message) {
+        if (currentStep === 1) {
+            // 步骤1：解析专业、年级、了解程度
+            collectedInfo.major = extractMajor(message) || '软件工程';
+            collectedInfo.grade = extractGrade(message) || '大三';
+            collectedInfo.knowledgeLevel = extractLevel(message) || '中等';
+            
+            addSystemMessage(`我了解到你：\n• 专业：${collectedInfo.major}\n• 年级：${collectedInfo.grade}\n• 知识基础：${collectedInfo.knowledgeLevel}\n\n对吗？如果正确请回复“确认”，或者告诉我需要修改的地方。`);
+            currentStep = 1.5;
+            
+        } else if (currentStep === 1.5) {
+            if (message.includes('确认') || message.includes('对') || message.includes('是的')) {
+                addSystemMessage('好的！接下来想了解一下你的学习偏好。你更喜欢看文字讲解、视频演示，还是边做练习边学？');
+                currentStep = 2;
+                updateStepIndicator(2);
+            } else {
+                addSystemMessage('请告诉我需要修改的内容，比如专业、年级或知识基础。');
+            }
+            
+        } else if (currentStep === 2) {
+            // 解析学习偏好
+            if (message.includes('文字') || message.includes('文档')) {
+                collectedInfo.preferences = '文字讲解';
+            } else if (message.includes('视频')) {
+                collectedInfo.preferences = '视频演示';
+            } else if (message.includes('练习') || message.includes('做题')) {
+                collectedInfo.preferences = '边做边学';
+            } else {
+                collectedInfo.preferences = '例子+图解';
+            }
+            
+            addSystemMessage(`了解了！你偏好${collectedInfo.preferences}。\n\n另外，你每周大概能投入多少小时学习？`);
+            currentStep = 2.5;
+            
+        } else if (currentStep === 2.5) {
+            const hours = parseInt(message.match(/\d+/)?.[0] || '8');
+            collectedInfo.weeklyHours = Math.min(20, Math.max(1, hours));
+            
+            // 根据对话内容提取薄弱点
+            if (message.includes('二叉') || message.includes('树')) {
+                collectedInfo.weakPoints.push('二叉树遍历');
+            }
+            if (message.includes('图')) {
+                collectedInfo.weakPoints.push('图最短路径');
+            }
+            if (message.includes('排序')) {
+                collectedInfo.weakPoints.push('排序复杂度');
+            }
+            if (collectedInfo.weakPoints.length === 0) {
+                collectedInfo.weakPoints = ['二叉树遍历', '递归边界理解'];
+            }
+            
+            // 生成画像预览
+            addSystemMessage(`✨ 根据我们的对话，为你生成了学习画像：\n\n` +
+                `📖 专业年级：${collectedInfo.major} ${collectedInfo.grade}\n` +
+                `📊 知识基础：${collectedInfo.knowledgeLevel}\n` +
+                `🎨 学习偏好：${collectedInfo.preferences}\n` +
+                `⏱️ 每周投入：${collectedInfo.weeklyHours}小时\n` +
+                `🎯 薄弱点：${collectedInfo.weakPoints.join('、')}\n\n` +
+                `请确认画像是否正确？回复“确认”完成创建，或告诉我需要修改的内容。`);
+            currentStep = 3;
+            updateStepIndicator(3);
+            
+        } else if (currentStep === 3) {
+            if (message.includes('确认') || message.includes('对') || message.includes('是的')) {
+                // 完成画像创建
+                completeProfile();
+            } else {
+                addSystemMessage('请告诉我需要修改的部分，我会帮你调整。');
+            }
+        }
+    }
+
+    function extractMajor(text) {
+        if (text.includes('软件')) return '软件工程';
+        if (text.includes('计算机')) return '计算机科学与技术';
+        if (text.includes('电子')) return '电子信息工程';
+        if (text.includes('数据')) return '数据科学';
+        return null;
+    }
+
+    function extractGrade(text) {
+        if (text.includes('大一')) return '大一';
+        if (text.includes('大二')) return '大二';
+        if (text.includes('大三')) return '大三';
+        if (text.includes('大四')) return '大四';
+        if (text.includes('研究')) return '研究生';
+        return null;
+    }
+
+    function extractLevel(text) {
+        if (text.includes('基础差') || text.includes('不太懂')) return '较弱';
+        if (text.includes('中等') || text.includes('一般')) return '中等';
+        if (text.includes('良好') || text.includes('不错')) return '良好';
+        if (text.includes('优秀') || text.includes('精通')) return '优秀';
+        return null;
+    }
+
+    function updateStepIndicator(step) {
+        for (let i = 1; i <= 3; i++) {
+            const stepEl = document.getElementById(`step${i}`);
+            if (i < step) {
+                stepEl.classList.add('completed');
+                stepEl.classList.remove('active');
+            } else if (i === step) {
+                stepEl.classList.add('active');
+                stepEl.classList.remove('completed');
+            } else {
+                stepEl.classList.remove('active', 'completed');
+            }
+        }
+    }
+
+    function completeProfile() {
+        // 保存画像数据到localStorage
+        const profileData = {
+            completed: true,
+            name: '张三',
+            major: collectedInfo.major,
+            grade: collectedInfo.grade,
+            knowledgeLevel: collectedInfo.knowledgeLevel,
+            preferences: collectedInfo.preferences,
+            weeklyHours: collectedInfo.weeklyHours,
+            weakPoints: collectedInfo.weakPoints,
+            mastery: 65
+        };
+        localStorage.setItem('userProfile', JSON.stringify(profileData));
+        localStorage.setItem('profileCompleted', 'true');
+        profileCompleted = true;
+        
+        addSystemMessage('🎉 画像创建完成！正在为你生成个性化学习路径...');
+        
+        setTimeout(() => {
+            // 切换到学习首页
+            document.getElementById('page-onboarding').classList.remove('active-page');
+            document.getElementById('page-learning').classList.add('active-page');
+            document.getElementById('navBar').style.display = 'flex';
+            document.getElementById('profileIconBtn').style.display = 'inline-block';
+            document.getElementById('greetingText').innerHTML = '😊 下午好，' + (collectedInfo.name || '张三');
+            
+            // 更新画像页面数据
+            loadProfileData();
+        }, 1500);
+    }
+
+    function loadProfileData() {
+        const saved = localStorage.getItem('userProfile');
+        if (saved) {
+            const profile = JSON.parse(saved);
+            document.getElementById('profileContent').innerHTML = `
+                <div>📖 知识基础：${profile.knowledgeLevel || '中等'}</div>
+                <div>🎨 学习偏好：${profile.preferences || '例子+图解'}</div>
+                <div>⏱️ 每周投入：${profile.weeklyHours || 8}小时</div>
+                <div style="margin-top:12px;">🎯 薄弱点：</div>
+                <div>• ${(profile.weakPoints || ['二叉树遍历']).join('<br>• ')}</div>
+            `;
+        }
+    }
+
+    function logout() {
+        localStorage.removeItem('profileCompleted');
+        localStorage.removeItem('userProfile');
+        location.reload();
+    }
+
+    // ==================== 页面切换 ====================
+    function switchPage(pageId) {
+        const pages = ['learning', 'profile', 'path', 'resource', 'evaluation', 'assistant'];
+        pages.forEach(id => {
+            const page = document.getElementById(`page-${id}`);
+            if (page) page.classList.remove('active-page');
+        });
+        const targetPage = document.getElementById(`page-${pageId}`);
+        if (targetPage) targetPage.classList.add('active-page');
+        
+        // 更新导航高亮
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.classList.remove('active');
+            if (item.getAttribute('data-page') === pageId) {
+                item.classList.add('active');
+            }
+        });
+    }
+
+    // 绑定导航点击事件
+    document.querySelectorAll('.nav-item').forEach(item => {
+        item.addEventListener('click', () => {
+            const page = item.getAttribute('data-page');
+            if (page) switchPage(page);
+        });
+    });
+
+    // 启动
+    init();
+</script>
+</body>
+</html>

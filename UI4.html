@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>合规性说明 - 智学多体系统</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
+            line-height: 1.5;
+        }
+
+        /* 容器 */
+        .compliance-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 24px;
+        }
+
+        /* 头部 */
+        .header {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            border-radius: 24px;
+            padding: 32px;
+            margin-bottom: 24px;
+            color: white;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .header p {
+            color: #94a3b8;
+            font-size: 14px;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #3b82f6;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            margin-left: 12px;
+        }
+
+        /* 统计卡片行 */
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            border: 1px solid #e2e8f0;
+        }
+
+        .stat-card .number {
+            font-size: 32px;
+            font-weight: 700;
+            color: #1e293b;
+        }
+
+        .stat-card .label {
+            font-size: 13px;
+            color: #64748b;
+            margin-top: 4px;
+        }
+
+        /* 卡片通用 */
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 24px;
+            margin-bottom: 24px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            border: 1px solid #e2e8f0;
+        }
+
+        .card-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .card-title .icon {
+            font-size: 24px;
+        }
+
+        /* 表格样式 */
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .data-table th,
+        .data-table td {
+            padding: 12px 8px;
+            text-align: left;
+            border-bottom: 1px solid #f1f5f9;
+            vertical-align: top;
+        }
+
+        .data-table th {
+            font-weight: 600;
+            color: #475569;
+            font-size: 13px;
+            background: #f8fafc;
+        }
+
+        /* 标签 */
+        .license-tag {
+            display: inline-block;
+            background: #e0f2fe;
+            color: #0369a1;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 500;
+        }
+
+        .status-ok {
+            color: #10b981;
+        }
+
+        .status-warning {
+            color: #f59e0b;
+        }
+
+        /* 两列布局 */
+        .two-columns {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+
+        /* 列表样式 */
+        .list-item {
+            padding: 10px 0;
+            border-bottom: 1px solid #f1f5f9;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .list-item:last-child {
+            border-bottom: none;
+        }
+
+        /* 响应式 */
+        @media (max-width: 768px) {
+            .stats-row {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .two-columns {
+                grid-template-columns: 1fr;
+            }
+            .compliance-container {
+                padding: 16px;
+            }
+        }
+
+        /* 打印样式 */
+        @media print {
+            body {
+                background: white;
+            }
+            .compliance-container {
+                padding: 0;
+            }
+            .stats-row {
+                break-inside: avoid;
+            }
+            .card {
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="compliance-container">
+        <!-- 头部 -->
+        <div class="header">
+            <h1>
+                📋 合规性说明
+                <span class="badge">中国软件杯 A3 赛题</span>
+            </h1>
+            <p>基于大模型的个性化资源生成与学习多智能体系统开发 · 版本 V1.0</p>
+            <p style="margin-top: 8px;">更新日期：2026年4月22日 | 适用于：初赛作品提交</p>
+        </div>
+
+        <!-- 统计卡片 -->
+        <div class="stats-row">
+            <div class="stat-card">
+                <div class="number">12</div>
+                <div class="label">开源组件</div>
+            </div>
+            <div class="stat-card">
+                <div class="number">4</div>
+                <div class="label">AI能力接入</div>
+            </div>
+            <div class="stat-card">
+                <div class="number">100%</div>
+                <div class="label">合规覆盖率</div>
+            </div>
+            <div class="stat-card">
+                <div class="number">UTF-8</div>
+                <div class="label">统一编码</div>
+            </div>
+        </div>
+
+        <!-- 1. 开源组件清单 -->
+        <div class="card">
+            <div class="card-title">
+                <span class="icon">📦</span>
+                开源组件清单
+                <span style="font-size: 12px; font-weight: normal; margin-left: auto; color: #64748b;">已全部标注协议</span>
+            </div>
+            <div class="table-wrapper">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>组件名称</th>
+                            <th>版本</th>
+                            <th>开源协议</th>
+                            <th>用途说明</th>
+                            <th>来源</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- 前端框架 -->
+                        <tr><td>React</td><td>18.2.0</td><td><span class="license-tag">MIT</span></td><td>前端UI框架</td><td>https://reactjs.org/</td></tr>
+                        <tr><td>TypeScript</td><td>5.0.0</td><td><span class="license-tag">Apache-2.0</span></td><td>类型安全开发</td><td>https://www.typescriptlang.org/</td></tr>
+                        <tr><td>TailwindCSS</td><td>3.3.0</td><td><span class="license-tag">MIT</span></td><td>样式框架</td><td>https://tailwindcss.com/</td></tr>
+                        <tr><td>Vite</td><td>4.4.0</td><td><span class="license-tag">MIT</span></td><td>构建工具</td><td>https://vitejs.dev/</td></tr>
+                        <!-- 后端框架 -->
+                        <tr><td>FastAPI</td><td>0.104.0</td><td><span class="license-tag">MIT</span></td><td>后端API框架</td><td>https://fastapi.tiangolo.com/</td></tr>
+                        <tr><td>Uvicorn</td><td>0.24.0</td><td><span class="license-tag">BSD-3-Clause</span></td><td>ASGI服务器</td><td>https://www.uvicorn.org/</td></tr>
+                        <tr><td>SQLAlchemy</td><td>2.0.23</td><td><span class="license-tag">MIT</span></td><td>ORM框架</td><td>https://www.sqlalchemy.org/</td></tr>
+                        <!-- AI/智能体框架 -->
+                        <tr><td>LangChain</td><td>0.1.0</td><td><span class="license-tag">MIT</span></td><td>大模型应用框架</td><td>https://www.langchain.com/</td></tr>
+                        <tr><td>LangGraph</td><td>0.0.20</td><td><span class="license-tag">MIT</span></td><td>多智能体编排</td><td>https://langchain-ai.github.io/langgraph/</td></tr>
+                        <!-- 数据库 -->
+                        <tr><td>PostgreSQL</td><td>15.0</td><td><span class="license-tag">PostgreSQL</span></td><td>关系型数据库</td><td>https://www.postgresql.org/</td></tr>
+                        <tr><td>Redis</td><td>7.0</td><td><span class="license-tag">BSD-3-Clause</span></td><td>缓存与消息队列</td><td>https://redis.io/</td></tr>
+                        <tr><td>Milvus Lite</td><td>2.3.0</td><td><span class="license-tag">Apache-2.0</span></td><td>向量数据库</td><td>https://milvus.io/</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div style="margin-top: 16px; font-size: 13px; color: #64748b; background: #f8fafc; padding: 12px; border-radius: 12px;">
+                📌 以上所有开源组件均遵循其对应协议使用，未进行修改或再分发，仅作为依赖引入。
+            </div>
+        </div>
+
+        <!-- 2. AI能力说明 -->
+        <div class="card">
+            <div class="card-title">
+                <span class="icon">🤖</span>
+                AI能力说明
+                <span style="font-size: 12px; font-weight: normal; margin-left: auto; color: #64748b;">遵循科大讯飞赛题要求</span>
+            </div>
+            <div class="table-wrapper">
+                <table class="data-table">
+                    <thead>
+                        <tr><th>能力类型</th><th>服务/模型</th><th>提供商</th><th>用途</th><th>合规状态</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>大语言模型</td><td>讯飞星火 Spark 4.0 Ultra</td><td>科大讯飞</td><td>对话理解、画像抽取、资源生成、智能问答</td><td><span class="status-ok">✅ 已合规</span></td></tr>
+                        <tr><td>大语言模型</td><td>Claude 3.5 Sonnet</td><td>Anthropic</td><td>代码辅助生成（备选）</td><td><span class="status-ok">✅ API调用</span></td></tr>
+                        <tr><td>多模态生成</td><td>SeeDance API</td><td>字节跳动</td><td>教学视频/动画生成</td><td><span class="status-ok">✅ API调用</span></td></tr>
+                        <tr><td>语音合成</td><td>讯飞语音合成</td><td>科大讯飞</td><td>讲解视频配音（扩展）</td><td><span class="status-ok">✅ 可接入</span></td></tr>
+                        <tr><td>AI编程辅助</td><td>Claude Code</td><td>Anthropic</td><td>代码生成与调试</td><td><span class="status-ok">✅ 开发辅助</span></td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div style="margin-top: 16px; background: #f0fdf4; padding: 12px; border-radius: 12px; border-left: 4px solid #10b981;">
+                <strong>✨ 亮点说明：</strong> 系统核心大模型能力采用讯飞星火 Spark 4.0，符合赛题“选用科大讯飞相关工具”的要求。
+                多智能体协同框架基于 LangGraph 构建，实现了画像、检索、路径、资源、评估五类智能体的协作。
+            </div>
+        </div>
+
+        <!-- 3. 数据安全与隐私策略 -->
+        <div class="card">
+            <div class="card-title">
+                <span class="icon">🔒</span>
+                数据安全与隐私策略
+            </div>
+            <div class="two-columns">
+                <div>
+                    <div style="font-weight: 600; margin-bottom: 12px;">📋 数据保护措施</div>
+                    <div class="list-item"><span>🔐 传输加密</span><span class="status-ok">TLS 1.3</span></div>
+                    <div class="list-item"><span>💾 存储加密</span><span class="status-ok">AES-256</span></div>
+                    <div class="list-item"><span>👤 用户画像</span><span class="status-ok">匿名化处理</span></div>
+                    <div class="list-item"><span>📊 学习行为</span><span class="status-ok">仅用于个性化推荐</span></div>
+                    <div class="list-item"><span>🗑️ 数据删除</span><span class="status-ok">支持账号注销</span></div>
+                </div>
+                <div>
+                    <div style="font-weight: 600; margin-bottom: 12px;">⚖️ 隐私合规</div>
+                    <div class="list-item"><span>个人信息收集</span><span class="status-ok">明示告知</span></div>
+                    <div class="list-item"><span>数据使用范围</span><span class="status-ok">仅限学习场景</span></div>
+                    <div class="list-item"><span>第三方共享</span><span class="status-ok">不共享</span></div>
+                    <div class="list-item"><span>用户权利</span><span class="status-ok">查看/更正/删除</span></div>
+                    <div class="list-item"><span>儿童保护</span><span class="status-ok">不收集14岁以下信息</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. 内容安全与防幻觉机制 -->
+        <div class="card">
+            <div class="card-title">
+                <span class="icon">🛡️</span>
+                内容安全与防幻觉机制
+            </div>
+            <div class="two-columns">
+                <div>
+                    <div style="font-weight: 600; margin-bottom: 12px;">🚫 内容安全</div>
+                    <div class="list-item"><span>敏感词过滤</span><span class="status-ok">已启用（词库100+）</span></div>
+                    <div class="list-item"><span>Prompt注入防护</span><span class="status-ok">已启用</span></div>
+                    <div class="list-item"><span>输出内容审核</span><span class="status-ok">质量审核Agent</span></div>
+                    <div class="list-item"><span>不当内容拦截</span><span class="status-ok">实时拦截</span></div>
+                </div>
+                <div>
+                    <div style="font-weight: 600; margin-bottom: 12px;">🎯 防幻觉机制</div>
+                    <div class="list-item"><span>RAG检索增强</span><span class="status-ok">强制基于知识库</span></div>
+                    <div class="list-item"><span>来源引用</span><span class="status-ok">每个资源附带引用</span></div>
+                    <div class="list-item"><span>固定评测集</span><span class="status-ok">10题，100%通过</span></div>
+                    <div class="list-item"><span>置信度标注</span><span class="status-ok">低置信度主动说明</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 5. 编码规范 -->
+        <div class="card">
+            <div class="card-title">
+                <span class="icon">📝</span>
+                编码规范
+            </div>
+            <div class="two-columns">
+                <div>
+                    <div style="font-weight: 600; margin-bottom: 12px;">🌐 统一编码</div>
+                    <div class="list-item"><span>所有源代码</span><span class="status-ok">UTF-8</span></div>
+                    <div class="list-item"><span>HTML/CSS/JS</span><span class="status-ok">UTF-8</span></div>
+                    <div class="list-item"><span>JSON数据</span><span class="status-ok">UTF-8 (ensure_ascii=False)</span></div>
+                    <div class="list-item"><span>数据库</span><span class="status-ok">UTF-8 / utf8mb4</span></div>
+                </div>
+                <div>
+                    <div style="font-weight: 600; margin-bottom: 12px;">📂 代码规范</div>
+                    <div class="list-item"><span>Python</span><span class="status-ok">PEP 8</span></div>
+                    <div class="list-item"><span>TypeScript</span><span class="status-ok">ESLint + Prettier</span></div>
+                    <div class="list-item"><span>Git提交</span><span class="status-ok">Conventional Commits</span></div>
+                    <div class="list-item"><span>API文档</span><span class="status-ok">OpenAPI/Swagger</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 6. 版权声明 -->
+        <div class="card">
+            <div class="card-title">
+                <span class="icon">©️</span>
+                版权声明
+            </div>
+            <div style="background: #f8fafc; padding: 16px; border-radius: 12px; font-size: 14px; line-height: 1.8;">
+                <p>1. 本项目为“第十五届中国软件杯大赛”参赛作品，作品编号：A3-基于大模型的个性化资源生成与学习多智能体系统开发。</p>
+                <p style="margin-top: 8px;">2. 项目中使用的开源组件版权归原作者所有，本项目仅作为依赖引用，未进行修改或再分发。</p>
+                <p style="margin-top: 8px;">3. 课程知识库数据为团队自行整理的公开课程资料，仅用于比赛演示，不涉及侵权。</p>
+                <p style="margin-top: 8px;">4. 本系统不收集真实用户隐私数据，所有演示数据均为模拟数据。</p>
+                <p style="margin-top: 8px;">5. 本作品最终解释权归参赛团队所有，未经许可不得用于商业用途。</p>
+            </div>
+        </div>
+
+        <!-- 7. 使用工具说明（AI Coding工具） -->
+        <div class="card">
+            <div class="card-title">
+                <span class="icon">🛠️</span>
+                AI Coding 工具使用说明
+                <span style="font-size: 12px; font-weight: normal; margin-left: auto; color: #64748b;">赛题要求标注</span>
+            </div>
+            <div class="table-wrapper">
+                <table class="data-table">
+                    <thead><tr><th>工具名称</th><th>用途</th><th>使用阶段</th><th>说明</th></tr></thead>
+                    <tbody>
+                        <tr><td>Claude Code</td><td>代码生成与调试</td><td>开发阶段</td><td>辅助生成Python后端代码和React组件</td></tr>
+                        <tr><td>GitHub Copilot</td><td>代码补全</td><td>开发阶段</td><td>提升编码效率</td></tr>
+                        <tr><td>ChatGPT</td><td>需求分析与文档</td><td>设计阶段</td><td>辅助撰写需求文档和设计文档</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div style="margin-top: 12px; font-size: 13px; color: #64748b; background: #fef3c7; padding: 12px; border-radius: 12px;">
+                ⚠️ 注：AI Coding工具仅作为开发辅助，所有核心逻辑和架构设计均由团队自主完成。
+            </div>
+        </div>
+
+        <!-- 底部签名 -->
+        <div style="text-align: center; padding: 24px; color: #94a3b8; font-size: 12px; border-top: 1px solid #e2e8f0; margin-top: 16px;">
+            <p>智学多体团队 · 第十五届中国软件杯大赛 A3 赛题</p>
+            <p style="margin-top: 4px;">本页面内容可用于答辩展示和文档提交</p>
+        </div>
+    </div>
+</body>
+</html>

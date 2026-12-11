@@ -1,0 +1,649 @@
+/* ==========================================================================
+   响应式样式文件
+   定义断点和响应式规则
+   遵循 Claude 设计系统规范
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   断点定义（参考值，通过媒体查询使用）
+   --------------------------------------------------------------------------
+   sm:  640px  - 小型设备（手机横屏）
+   md:  768px  - 中型设备（平板竖屏）
+   lg:  1024px - 大型设备（平板横屏/小型笔记本）
+   xl:  1280px - 超大型设备（桌面显示器）
+   2xl: 1536px - 巨型设备（大桌面显示器）
+   -------------------------------------------------------------------------- */
+
+/* --------------------------------------------------------------------------
+   移动端优先基础样式
+   默认样式针对移动设备优化
+   -------------------------------------------------------------------------- */
+
+/* 移动端导航菜单按钮显示 */
+@media (max-width: 767px) {
+  .navbar-menu-btn {
+    display: flex;
+  }
+
+  .navbar-links {
+    display: none;
+  }
+
+  .navbar-mobile.open {
+    display: flex;
+  }
+
+  /* 移动端侧边栏隐藏 */
+  .sidebar {
+    display: none;
+    position: fixed;
+    z-index: 50;
+    transform: translateX(-100%);
+    transition: transform var(--duration-small) var(--ease-default);
+  }
+
+  .sidebar.open {
+    display: flex;
+    transform: translateX(0);
+  }
+
+  /* 移动端主内容区全宽 */
+  .main-content {
+    margin-left: 0 !important;
+  }
+
+  /* 移动端卡片堆叠 */
+  .card-responsive {
+    flex-direction: column;
+  }
+
+  /* 移动端表格横向滚动 */
+  .table-responsive {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* 移动端按钮全宽 */
+  .btn-mobile-full {
+    width: 100%;
+  }
+
+  /* 移动端文本调整 */
+  .text-mobile-center {
+    text-align: center;
+  }
+
+  /* 移动端间距调整 */
+  .mobile-p-4 {
+    padding: var(--space-4);
+  }
+
+  .mobile-px-4 {
+    padding-left: var(--space-4);
+    padding-right: var(--space-4);
+  }
+
+  .mobile-gap-4 {
+    gap: var(--space-4);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   小型设备 (sm: >= 640px)
+   -------------------------------------------------------------------------- */
+@media (min-width: 640px) {
+  /* 容器 */
+  .container-sm {
+    max-width: 640px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: var(--space-4);
+    padding-right: var(--space-4);
+  }
+
+  /* Grid 响应式 */
+  .sm\:grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+  .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sm\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+  /* Flex 响应式 */
+  .sm\:flex-row { flex-direction: row; }
+  .sm\:flex-col { flex-direction: column; }
+
+  /* 显示响应式 */
+  .sm\:hidden { display: none; }
+  .sm\:block { display: block; }
+  .sm\:flex { display: flex; }
+  .sm\:inline-flex { display: inline-flex; }
+  .sm\:grid { display: grid; }
+
+  /* 文本响应式 */
+  .sm\:text-sm { font-size: var(--text-sm); }
+  .sm\:text-base { font-size: var(--text-base); }
+  .sm\:text-lg { font-size: var(--text-lg); }
+  .sm\:text-xl { font-size: var(--text-xl); }
+
+  /* 间距响应式 */
+  .sm\:p-4 { padding: var(--space-4); }
+  .sm\:p-6 { padding: var(--space-6); }
+  .sm\:px-6 { padding-left: var(--space-6); padding-right: var(--space-6); }
+  .sm\:py-4 { padding-top: var(--space-4); padding-bottom: var(--space-4); }
+  .sm\:gap-4 { gap: var(--space-4); }
+  .sm\:gap-6 { gap: var(--space-6); }
+}
+
+/* --------------------------------------------------------------------------
+   中型设备 (md: >= 768px)
+   -------------------------------------------------------------------------- */
+@media (min-width: 768px) {
+  /* 容器 */
+  .container-md {
+    max-width: 768px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: var(--space-6);
+    padding-right: var(--space-6);
+  }
+
+  /* Grid 响应式 */
+  .md\:grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+  .md\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .md\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .md\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+  /* Flex 响应式 */
+  .md\:flex-row { flex-direction: row; }
+  .md\:flex-col { flex-direction: column; }
+  .md\:justify-between { justify-content: space-between; }
+
+  /* 显示响应式 */
+  .md\:hidden { display: none; }
+  .md\:block { display: block; }
+  .md\:flex { display: flex; }
+  .md\:inline-flex { display: inline-flex; }
+  .md\:grid { display: grid; }
+
+  /* 文本响应式 */
+  .md\:text-sm { font-size: var(--text-sm); }
+  .md\:text-base { font-size: var(--text-base); }
+  .md\:text-lg { font-size: var(--text-lg); }
+  .md\:text-xl { font-size: var(--text-xl); }
+  .md\:text-2xl { font-size: var(--text-2xl); }
+  .md\:text-3xl { font-size: var(--text-3xl); }
+
+  /* 间距响应式 */
+  .md\:p-6 { padding: var(--space-6); }
+  .md\:p-8 { padding: var(--space-8); }
+  .md\:px-8 { padding-left: var(--space-8); padding-right: var(--space-8); }
+  .md\:py-6 { padding-top: var(--space-6); padding-bottom: var(--space-6); }
+  .md\:gap-6 { gap: var(--space-6); }
+  .md\:gap-8 { gap: var(--space-8); }
+
+  /* 导航响应式 */
+  .navbar-links {
+    display: flex;
+  }
+
+  .navbar-menu-btn {
+    display: none;
+  }
+
+  .navbar-mobile {
+    display: none !important;
+  }
+
+  /* 卡片响应式 */
+  .card-responsive {
+    display: flex;
+    flex-direction: row;
+  }
+
+  .card-responsive .card-body {
+    flex: 1;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   大型设备 (lg: >= 1024px)
+   -------------------------------------------------------------------------- */
+@media (min-width: 1024px) {
+  /* 容器 */
+  .container-lg {
+    max-width: 1024px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: var(--space-8);
+    padding-right: var(--space-8);
+  }
+
+  /* Grid 响应式 */
+  .lg\:grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+  .lg\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lg\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .lg\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .lg\:grid-cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .lg\:grid-cols-6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+
+  /* Flex 响应式 */
+  .lg\:flex-row { flex-direction: row; }
+  .lg\:flex-col { flex-direction: column; }
+
+  /* 显示响应式 */
+  .lg\:hidden { display: none; }
+  .lg\:block { display: block; }
+  .lg\:flex { display: flex; }
+  .lg\:inline-flex { display: inline-flex; }
+  .lg\:grid { display: grid; }
+
+  /* 文本响应式 */
+  .lg\:text-lg { font-size: var(--text-lg); }
+  .lg\:text-xl { font-size: var(--text-xl); }
+  .lg\:text-2xl { font-size: var(--text-2xl); }
+  .lg\:text-3xl { font-size: var(--text-3xl); }
+  .lg\:text-4xl { font-size: var(--text-4xl); }
+
+  /* 间距响应式 */
+  .lg\:p-8 { padding: var(--space-8); }
+  .lg\:p-10 { padding: var(--space-10); }
+  .lg\:px-10 { padding-left: var(--space-10); padding-right: var(--space-10); }
+  .lg\:py-8 { padding-top: var(--space-8); padding-bottom: var(--space-8); }
+  .lg\:gap-8 { gap: var(--space-8); }
+  .lg\:gap-10 { gap: var(--space-10); }
+
+  /* 侧边栏布局 */
+  .layout-with-sidebar {
+    display: flex;
+    min-height: 100vh;
+  }
+
+  .layout-with-sidebar .sidebar {
+    display: flex;
+  }
+
+  .layout-with-sidebar .main-content {
+    flex: 1;
+    margin-left: 240px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   超大型设备 (xl: >= 1280px)
+   主容器最大宽度：1280px（Claude 设计系统规范）
+   -------------------------------------------------------------------------- */
+@media (min-width: 1280px) {
+  /* 容器 - 最大宽度1280px */
+  .container-xl {
+    max-width: var(--container-max-width, 1280px);
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: var(--space-8);
+    padding-right: var(--space-8);
+  }
+
+  /* Grid 响应式 */
+  .xl\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .xl\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .xl\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .xl\:grid-cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .xl\:grid-cols-6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+
+  /* 显示响应式 */
+  .xl\:hidden { display: none; }
+  .xl\:block { display: block; }
+  .xl\:flex { display: flex; }
+  .xl\:grid { display: grid; }
+
+  /* 文本响应式 */
+  .xl\:text-2xl { font-size: var(--text-2xl); }
+  .xl\:text-3xl { font-size: var(--text-3xl); }
+  .xl\:text-4xl { font-size: var(--text-4xl); }
+  .xl\:text-5xl { font-size: var(--text-5xl); }
+
+  /* 间距响应式 */
+  .xl\:p-10 { padding: var(--space-10); }
+  .xl\:p-12 { padding: var(--space-12); }
+  .xl\:gap-10 { gap: var(--space-10); }
+  .xl\:gap-12 { gap: var(--space-12); }
+}
+
+/* --------------------------------------------------------------------------
+   巨型设备 (2xl: >= 1536px)
+   -------------------------------------------------------------------------- */
+@media (min-width: 1536px) {
+  /* 容器 */
+  .container-2xl {
+    max-width: 1440px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: var(--space-12);
+    padding-right: var(--space-12);
+  }
+
+  /* Grid 响应式 */
+  .2xl\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .2xl\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .2xl\:grid-cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .2xl\:grid-cols-6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+
+  /* 显示响应式 */
+  .2xl\:hidden { display: none; }
+  .2xl\:block { display: block; }
+  .2xl\:flex { display: flex; }
+  .2xl\:grid { display: grid; }
+
+  /* 间距响应式 */
+  .2xl\:p-12 { padding: var(--space-12); }
+  .2xl\:p-16 { padding: var(--space-16); }
+  .2xl\:gap-12 { gap: var(--space-12); }
+  .2xl\:gap-16 { gap: var(--space-16); }
+}
+
+/* --------------------------------------------------------------------------
+   暗色模式响应式
+   -------------------------------------------------------------------------- */
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* 暗色模式颜色覆盖 */
+    --color-gray-50: #1e293b;
+    --color-gray-100: #334155;
+    --color-gray-200: #475569;
+    --color-gray-300: #64748b;
+    --color-gray-400: #94a3b8;
+    --color-gray-500: #cbd5e1;
+    --color-gray-600: #e2e8f0;
+    --color-gray-700: #f1f5f9;
+    --color-gray-800: #f8fafc;
+    --color-gray-900: #ffffff;
+
+    --color-primary-light: rgba(20, 20, 19, 0.15);
+    --color-secondary-light: rgba(139, 92, 246, 0.15);
+    --color-accent-light: rgba(249, 115, 22, 0.15);
+  }
+
+  /* 暗色模式组件覆盖 */
+  .card {
+    background-color: var(--color-gray-50);
+    border-color: var(--color-gray-200);
+  }
+
+  .card:hover {
+    border-color: var(--color-gray-300);
+  }
+
+  .card-header,
+  .card-footer {
+    border-color: var(--color-gray-200);
+  }
+
+  .navbar {
+    background-color: var(--color-gray-50);
+    border-color: var(--color-gray-200);
+  }
+
+  .form-input {
+    background-color: var(--color-gray-50);
+    border-color: var(--color-gray-300);
+    color: var(--color-gray-900);
+  }
+
+  .form-input::placeholder {
+    color: var(--color-gray-400);
+  }
+
+  .btn-ghost {
+    color: var(--color-gray-600);
+    border-color: var(--color-gray-300);
+  }
+
+  .btn-ghost:hover {
+    background-color: var(--color-gray-100);
+  }
+
+  .badge-default {
+    background-color: var(--color-gray-100);
+    color: var(--color-gray-600);
+  }
+
+  .sidebar {
+    background-color: var(--color-gray-50);
+    border-color: var(--color-gray-200);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   打印样式
+   -------------------------------------------------------------------------- */
+@media print {
+  /* 隐藏非打印元素 */
+  .no-print,
+  .navbar,
+  .sidebar,
+  .btn,
+  .form-input,
+  .form-select {
+    display: none !important;
+  }
+
+  /* 打印优化 */
+  body {
+    font-size: 12pt;
+    line-height: 1.5;
+    color: #141413;
+    background-color: #FAF9F5;
+  }
+
+  .card {
+    box-shadow: none;
+    border: 1px solid rgba(209, 207, 197, 1.0);
+    break-inside: avoid;
+  }
+
+  a {
+    color: #141413;
+    text-decoration: underline;
+  }
+
+  a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 0.8em;
+    color: #666666;
+  }
+
+  /* 打印容器 */
+  .container,
+  .container-sm,
+  .container-md,
+  .container-lg,
+  .container-xl,
+  .container-2xl {
+    max-width: 100%;
+    padding: 0;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   减少动画偏好
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .skeleton {
+    animation: none;
+    background: var(--color-gray-200);
+  }
+
+  .spinner {
+    animation: none;
+    border-top-color: var(--color-primary);
+  }
+
+  .btn-loading::after {
+    animation: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   高对比度模式
+   -------------------------------------------------------------------------- */
+@media (forced-colors: active) {
+  .btn {
+    border: 2px solid ButtonText;
+  }
+
+  .card {
+    border: 2px solid CanvasText;
+  }
+
+  .form-input {
+    border: 2px solid CanvasText;
+  }
+
+  .badge {
+    border: 1px solid CanvasText;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   触摸设备优化
+   -------------------------------------------------------------------------- */
+@media (hover: none) and (pointer: coarse) {
+  /* 增大触摸目标 */
+  .btn {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  .btn-sm {
+    min-height: 36px;
+    min-width: 36px;
+  }
+
+  .navbar-link {
+    min-height: 44px;
+    padding: var(--space-3) var(--space-4);
+  }
+
+  .sidebar-link {
+    min-height: 44px;
+    padding: var(--space-3) var(--space-4);
+  }
+
+  .form-input {
+    min-height: 44px;
+    font-size: 16px; /* 防止iOS自动缩放 */
+  }
+
+  .form-select {
+    min-height: 44px;
+    font-size: 16px;
+  }
+
+  /* 禁用悬停效果 */
+  .card:hover {
+    box-shadow: var(--shadow-sm);
+    transform: none;
+  }
+
+  .card-elevated:hover {
+    transform: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   安全区域适配（刘海屏等）
+   -------------------------------------------------------------------------- */
+@supports (padding: max(0px)) {
+  .safe-area-top {
+    padding-top: max(var(--space-4), env(safe-area-inset-top));
+  }
+
+  .safe-area-bottom {
+    padding-bottom: max(var(--space-4), env(safe-area-inset-bottom));
+  }
+
+  .safe-area-left {
+    padding-left: max(var(--space-4), env(safe-area-inset-left));
+  }
+
+  .safe-area-right {
+    padding-right: max(var(--space-4), env(safe-area-inset-right));
+  }
+
+  .safe-area-inset {
+    padding-top: max(var(--space-4), env(safe-area-inset-top));
+    padding-bottom: max(var(--space-4), env(safe-area-inset-bottom));
+    padding-left: max(var(--space-4), env(safe-area-inset-left));
+    padding-right: max(var(--space-4), env(safe-area-inset-right));
+  }
+}
+
+/* --------------------------------------------------------------------------
+   容器查询支持（渐进增强）
+   -------------------------------------------------------------------------- */
+@supports (container-type: inline-size) {
+  .container-query {
+    container-type: inline-size;
+  }
+
+  @container (min-width: 400px) {
+    .cq\:flex-row {
+      flex-direction: row;
+    }
+
+    .cq\:grid-cols-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @container (min-width: 600px) {
+    .cq\:grid-cols-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+}
+
+/* --------------------------------------------------------------------------
+   滚动条样式
+   -------------------------------------------------------------------------- */
+
+/* 自定义滚动条（Webkit浏览器） */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background-color: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--color-gray-300);
+  border-radius: var(--radius-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--color-gray-400);
+}
+
+/* Firefox滚动条 */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-gray-300) transparent;
+}
+
+/* 隐藏滚动条 */
+.scrollbar-hidden::-webkit-scrollbar {
+  display: none;
+}
+
+.scrollbar-hidden {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

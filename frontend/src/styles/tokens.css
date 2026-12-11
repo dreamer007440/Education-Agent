@@ -1,0 +1,142 @@
+/* Design Tokens – CSS custom properties for colors, spacing, typography, etc.
+   遵循 Claude 设计系统规范 */
+
+:root {
+  /* ========================================
+     Claude 设计系统 - 核心颜色
+     ======================================== */
+  --bg: #FAF9F5;                    /* 主背景色 - 米白色 */
+  --bg-soft: #E8E6DC;              /* 次级背景色 - 柔和米色 */
+  --ink: #141413;                  /* 主文字色 - 深炭灰色 */
+  --ink-soft: #30302E;             /* 次级文字色 */
+  --muted: #87867F;                /* 占位符、弱化文字 */
+  --line: rgba(209, 207, 197, 1.0); /* 边框、分割线 - 1px暖灰色边框 */
+
+  /* 颜色别名 - 兼容现有代码 */
+  --color-primary: #141413;        /* 主色调 - 使用深炭灰 */
+  --color-primary-soft: #30302E;
+  --color-primary-muted: #87867F;
+  --color-gray-50: #FAF9F5;
+  --color-gray-100: #E8E6DC;
+  --color-gray-200: rgba(209, 207, 197, 1.0);
+  --color-gray-300: #D1CFC5;
+  --color-gray-400: #B8B6AC;
+  --color-gray-500: #87867F;
+  --color-gray-600: #6B6A63;
+  --color-gray-700: #4F4E48;
+  --color-gray-800: #30302E;
+  --color-gray-900: #141413;
+  --color-success: #2D7A3A;
+  --color-success-light: #E8F5E9;
+  --color-warning: #B45309;
+  --color-warning-light: #FFF3E0;
+  --color-error: #C62828;
+  --color-error-light: #FFEBEE;
+  --color-info: #1565C0;
+  --color-info-light: #E3F2FD;
+  --color-accent: #B45309;
+  --color-accent-light: #FFF3E0;
+
+  /* ========================================
+     字体系统 - Claude 设计系统规范
+     Display: transitional-serif (Lora)
+     Body: humanist-sans (Source Sans 3)
+     ======================================== */
+  --font-heading: "Lora", "Georgia", serif;
+  --font-body: "Source Sans 3", "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-mono: "JetBrains Mono", "Fira Code", monospace;
+
+  /* ── Font sizes (modular scale 1.25) ── */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 1.875rem;
+  --text-4xl: 2.25rem;
+  --text-5xl: 3rem;
+
+  /* ========================================
+     间距系统 - 4px基础网格
+     规模：4/8/12/16/24/32/48/64/96px
+     ======================================== */
+  --space-1: 0.25rem;   /* 4px */
+  --space-2: 0.5rem;    /* 8px */
+  --space-3: 0.75rem;   /* 12px */
+  --space-4: 1rem;      /* 16px */
+  --space-6: 1.5rem;    /* 24px */
+  --space-8: 2rem;      /* 32px */
+  --space-12: 3rem;     /* 48px */
+  --space-16: 4rem;     /* 64px */
+  --space-24: 6rem;     /* 96px */
+
+  /* 兼容旧间距变量 */
+  --space-0: 0;
+  --space-5: 1.25rem;   /* 20px */
+  --space-10: 2.5rem;   /* 40px */
+  --space-20: 5rem;     /* 80px */
+
+  /* ========================================
+     布局规范 - Claude 设计系统
+     容器最大宽度：1280px
+     段落最大宽度：680px
+     网格：12列，24px间距
+     断点：768/1024px
+     ======================================== */
+  --container-max-width: 1280px;
+  --paragraph-max-width: 680px;
+  --grid-columns: 12;
+  --grid-gap: 1.5rem;              /* 24px */
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+
+  /* ========================================
+     圆角 - Claude 设计系统规范
+     sm 4px / md 8px / lg 12px / pill 999px
+     ======================================== */
+  --radius-sm: 0.25rem;    /* 4px */
+  --radius-md: 0.5rem;     /* 8px */
+  --radius-lg: 0.75rem;    /* 12px */
+  --radius-xl: 1rem;
+  --radius-2xl: 1.5rem;
+  --radius-pill: 999px;
+  --radius-full: 999px;
+
+  /* ========================================
+     阴影 - Claude 设计系统规范
+     rgba(0, 0, 0, 0.1) 0px 4px 16px 0px
+     ======================================== */
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 16px 0 rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 4px 16px 0 rgba(0, 0, 0, 0.1);
+  --shadow-xl: 0 8px 24px 0 rgba(0, 0, 0, 0.12);
+
+  /* ── Transitions ── */
+  /* Claude 设计系统动效规范 */
+  --ease-default: cubic-bezier(0.165, 0.84, 0.44, 1);
+  --ease-in: cubic-bezier(0.55, 0.055, 0.675, 0.19);
+  --ease-out: cubic-bezier(0.215, 0.61, 0.355, 1);
+  --ease-in-out: cubic-bezier(0.645, 0.045, 0.355, 1);
+  --ease-bounce: cubic-bezier(0.165, 0.84, 0.44, 1);
+
+  /* 动效时长 - micro: 200ms, small: 300ms, medium: 500ms */
+  --duration-micro: 200ms;
+  --duration-small: 300ms;
+  --duration-medium: 500ms;
+  --duration-large: 700ms;
+
+  /* 兼容旧变量名 */
+  --transition-fast: var(--duration-micro) var(--ease-default);
+  --transition-base: var(--duration-small) var(--ease-default);
+  --transition-slow: var(--duration-medium) var(--ease-default);
+
+  /* ── Z-index scale ── */
+  --z-dropdown: 1000;
+  --z-sticky: 1020;
+  --z-fixed: 1030;
+  --z-modal-backdrop: 1040;
+  --z-modal: 1050;
+  --z-popover: 1060;
+  --z-tooltip: 1070;
+}
